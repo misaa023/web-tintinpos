@@ -1,17 +1,8 @@
 import type { ReactNode } from 'react';
-import {
-  BadgePercent,
-  Check,
-  Eye,
-  FileSpreadsheet,
-  History,
-  ListChecks,
-  LockKeyhole,
-  ReceiptText,
-  ShieldCheck,
-} from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
+import { formatARS } from '@/lib/format';
 import { cx } from '@/lib/cx';
 
 function FeatureCheck({ children, strong = false }: { children: ReactNode; strong?: boolean }) {
@@ -32,38 +23,62 @@ function FeatureCheck({ children, strong = false }: { children: ReactNode; stron
   );
 }
 
-function FeatureIcon({ children }: { children: ReactNode }) {
+function FeatureHeader({
+  id,
+  kicker,
+  title,
+}: {
+  id: string;
+  kicker: string;
+  title: string;
+}) {
   return (
-    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-text">
-      {children}
-    </span>
+    <header className="border-b border-line pb-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-text">
+        {kicker}
+      </p>
+      <h3
+        id={id}
+        className="mt-2.5 font-display text-[1.55rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[1.7rem]"
+      >
+        {title}
+      </h3>
+    </header>
   );
 }
 
 const IMPORT_FLOW = [
   {
-    icon: FileSpreadsheet,
     title: 'Plantilla oficial',
     detail: 'productos.xlsx o productos.csv',
   },
   {
-    icon: Eye,
     title: 'Vista previa',
     detail: 'Validación fila por fila antes de confirmar',
   },
   {
-    icon: ListChecks,
     title: 'Confirmación',
     detail: 'Altas y actualizaciones en una sola transacción',
   },
   {
-    icon: History,
     title: 'Historial',
     detail: 'Cada importación queda registrada',
   },
 ] as const;
 
-const TENANTS = ['Comercio A', 'Comercio B'] as const;
+const PAYMENT_SUMMARY = [
+  { method: 'Efectivo', amount: 84500 },
+  { method: 'Mercado Pago', amount: 42300 },
+  { method: 'Otros', amount: 0 },
+] as const;
+
+const PAYMENT_TOTAL = PAYMENT_SUMMARY.reduce((sum, item) => sum + item.amount, 0);
+
+const TENANTS = [
+  { name: 'Comercio A', businessId: 'comercio_a' },
+  { name: 'Comercio B', businessId: 'comercio_b' },
+] as const;
+
 const TENANT_MODULES = ['Productos', 'Ventas', 'Caja', 'Usuarios'] as const;
 
 export function Features() {
@@ -95,23 +110,54 @@ export function Features() {
         <div className="mt-10 grid gap-4 lg:mt-12 lg:grid-cols-12 lg:gap-5">
           {/* Cierres de turno */}
           <Reveal className="lg:col-span-5" delay={40}>
-            <article className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8">
-              <FeatureIcon>
-                <ReceiptText className="h-5 w-5" aria-hidden="true" strokeWidth={1.9} />
-              </FeatureIcon>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-amber-text">
-                Cierres de turno
-              </p>
-              <h3 className="mt-2 text-2xl font-semibold text-ink">
-                La caja cierra con números que se explican solos
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+            <article
+              aria-labelledby="mostrador-cierres-title"
+              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+            >
+              <FeatureHeader
+                id="mostrador-cierres-title"
+                kicker="Cierres de turno"
+                title="La caja cierra con números que se explican solos"
+              />
+              <p className="mt-5 text-[15px] leading-relaxed text-muted">
                 Al terminar el turno, TinTínPOS separa lo esperado en Efectivo, Mercado Pago y
                 Otros. Comparás contra el conteo físico y, si hay diferencia, queda registrada
                 con su motivo.
               </p>
+
+              <div className="mt-6 rounded-2xl border border-line bg-inset p-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
+                    Esperado por medio de pago
+                  </p>
+                  <span className="shrink-0 text-[11px] text-faint">Ejemplo</span>
+                </div>
+                <dl className="mt-3">
+                  {PAYMENT_SUMMARY.map((item, index) => (
+                    <div
+                      key={item.method}
+                      className={cx(
+                        'flex items-baseline justify-between gap-4 py-2',
+                        index === 0 && 'pt-0',
+                        index === PAYMENT_SUMMARY.length - 1 && 'pb-0',
+                      )}
+                    >
+                      <dt className="text-sm text-muted">{item.method}</dt>
+                      <dd className="tnum text-sm font-semibold text-ink">
+                        {formatARS(item.amount)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3">
+                  <span className="text-sm font-semibold text-ink">Total esperado</span>
+                  <span className="tnum text-sm font-semibold text-ink">
+                    {formatARS(PAYMENT_TOTAL)}
+                  </span>
+                </div>
+              </div>
+
               <ul className="mt-6 space-y-3 border-t border-line pt-5">
-                <FeatureCheck>Resumen esperado por medio de pago</FeatureCheck>
                 <FeatureCheck>Conteo físico y motivo obligatorio ante diferencias</FeatureCheck>
                 <FeatureCheck>Historial de cierres por turno</FeatureCheck>
                 <FeatureCheck>Resumen listo para copiar y compartir por WhatsApp</FeatureCheck>
@@ -121,21 +167,16 @@ export function Features() {
 
           {/* Reglas de promoción */}
           <Reveal className="lg:col-span-7" delay={80}>
-            <article className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8">
-              <div className="flex items-start gap-4">
-                <FeatureIcon>
-                  <BadgePercent className="h-5 w-5" aria-hidden="true" strokeWidth={1.9} />
-                </FeatureIcon>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-amber-text">
-                    Reglas de promoción
-                  </p>
-                  <h3 className="mt-2 text-2xl font-semibold text-ink">
-                    Descuentos que cuidan el margen
-                  </h3>
-                </div>
-              </div>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">
+            <article
+              aria-labelledby="mostrador-promos-title"
+              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+            >
+              <FeatureHeader
+                id="mostrador-promos-title"
+                kicker="Reglas de promoción"
+                title="Descuentos que cuidan el margen"
+              />
+              <p className="mt-5 text-[15px] leading-relaxed text-muted">
                 Porcentaje o monto fijo, por categoría o producto puntual, con fecha de inicio y
                 fin. Definí si la promo aplica solo en efectivo o a todos los medios de pago y
                 mirá la alerta de margen antes de guardar.
@@ -163,19 +204,18 @@ export function Features() {
 
           {/* Importación Excel / CSV */}
           <Reveal className="lg:col-span-7" delay={40}>
-            <article className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8">
-              <div className="grid flex-1 gap-7 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center">
+            <article
+              aria-labelledby="mostrador-import-title"
+              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+            >
+              <FeatureHeader
+                id="mostrador-import-title"
+                kicker="Importación Excel / CSV"
+                title="Tu catálogo, cargado en minutos"
+              />
+              <div className="mt-6 grid flex-1 gap-6 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center">
                 <div>
-                  <FeatureIcon>
-                    <FileSpreadsheet className="h-5 w-5" aria-hidden="true" strokeWidth={1.9} />
-                  </FeatureIcon>
-                  <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-amber-text">
-                    Importación Excel / CSV
-                  </p>
-                  <h3 className="mt-2 text-2xl font-semibold text-ink">
-                    Tu catálogo, cargado en minutos
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                  <p className="text-[15px] leading-relaxed text-muted">
                     Descargá la plantilla oficial, exportá tu catálogo actual o importá
                     productos en lote desde Excel (.xlsx) o CSV. Antes de confirmar ves qué se
                     crea, qué se actualiza y qué filas tienen errores.
@@ -187,29 +227,36 @@ export function Features() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-line bg-inset p-4 sm:p-5">
+                <div
+                  role="group"
+                  aria-label="Flujo de importación"
+                  className="rounded-2xl border border-line bg-inset p-4 sm:p-5"
+                >
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-faint">
                     Cómo funciona
                   </p>
-                  <ol className="mt-4 space-y-4">
-                    {IMPORT_FLOW.map((step, index) => {
-                      const Icon = step.icon;
-                      return (
-                        <li key={step.title} className="flex items-start gap-3">
-                          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-card text-amber-text">
-                            <Icon className="h-4 w-4" aria-hidden="true" strokeWidth={2} />
+                  <ol className="mt-4 divide-y divide-line">
+                    {IMPORT_FLOW.map((step, index) => (
+                      <li
+                        key={step.title}
+                        className="grid grid-cols-[2rem_minmax(0,1fr)] gap-2 py-3 first:pt-0 last:pb-0"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="tnum font-display text-xs font-semibold leading-6 tracking-[0.08em] text-amber-text"
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold leading-6 text-ink">
+                            {step.title}
                           </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold text-ink">
-                              {index + 1}. {step.title}
-                            </span>
-                            <span className="mt-0.5 block text-[13px] leading-snug text-muted">
-                              {step.detail}
-                            </span>
+                          <span className="mt-0.5 block text-[13px] leading-snug text-muted">
+                            {step.detail}
                           </span>
-                        </li>
-                      );
-                    })}
+                        </span>
+                      </li>
+                    ))}
                   </ol>
                 </div>
               </div>
@@ -218,38 +265,41 @@ export function Features() {
 
           {/* Aislamiento multi-comercio */}
           <Reveal className="lg:col-span-5" delay={80}>
-            <article className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8">
-              <FeatureIcon>
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" strokeWidth={1.9} />
-              </FeatureIcon>
-              <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-amber-text">
-                Aislamiento multi-comercio
-              </p>
-              <h3 className="mt-2 text-2xl font-semibold text-ink">
-                Tu comercio, separado de todos los demás
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+            <article
+              aria-labelledby="mostrador-aislamiento-title"
+              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+            >
+              <FeatureHeader
+                id="mostrador-aislamiento-title"
+                kicker="Aislamiento multi-comercio"
+                title="Tu comercio, separado de todos los demás"
+              />
+              <p className="mt-5 text-[15px] leading-relaxed text-muted">
                 Cada negocio tiene su propio espacio: productos, ventas, caja, promociones,
                 usuarios y suscripción. Lo que pasa en un comercio no se ve ni afecta a otro.
               </p>
 
               <div className="mt-6 rounded-2xl border border-line bg-inset p-4">
-                <div className="grid grid-cols-2 gap-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
+                  Separación por business_id
+                </p>
+                <div className="mt-3 grid gap-2.5">
                   {TENANTS.map((tenant) => (
-                    <div key={tenant} className="rounded-xl border border-line bg-card p-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold text-ink">{tenant}</span>
-                        <LockKeyhole
-                          className="h-4 w-4 shrink-0 text-amber-text"
-                          aria-hidden="true"
-                          strokeWidth={2}
-                        />
+                    <div
+                      key={tenant.businessId}
+                      className="rounded-xl border border-line bg-card p-3"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                        <span className="text-sm font-semibold text-ink">{tenant.name}</span>
+                        <code className="rounded-md bg-inset px-2 py-0.5 font-mono text-[11px] leading-5 text-muted">
+                          business_id: {tenant.businessId}
+                        </code>
                       </div>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {TENANT_MODULES.map((module) => (
                           <span
                             key={module}
-                            className="rounded-full border border-line bg-inset px-2 py-0.5 text-xs leading-5 text-muted"
+                            className="rounded-full border border-line bg-inset px-1.5 py-0.5 text-[11px] leading-5 text-muted sm:px-2 sm:text-xs"
                           >
                             {module}
                           </span>
