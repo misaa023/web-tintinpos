@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TinTínPOS — Punto de venta y gestión en la nube</title>
+    <meta
+      name="description"
+      content="Punto de venta en la nube para kioscos, almacenes y bodegas: ventas, stock, promociones, cierres de caja y panel en un solo lugar. Empezá gratis con el plan FREE."
+    />
+    <meta name="author" content="TinTínPOS" />
+    <meta name="theme-color" content="#f4f0e8" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="mask-icon" href="/tintinpos-logo.svg" color="#f59e0b" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="TinTínPOS" />
+    <meta property="og:title" content="TinTínPOS — Punto de venta y gestión en la nube" />
+    <meta
+      property="og:description"
+      content="Cobrá, controlá el stock y cerrá el turno sin planillas sueltas. Punto de venta en la nube para kioscos, almacenes y bodegas."
+    />
+    <meta property="og:image" content="/shots/punto-venta.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TinTínPOS — Punto de venta y gestión en la nube" />
+    <meta
+      name="twitter:description"
+      content="Cobrá, controlá el stock y cerrá el turno sin planillas sueltas. Empezá gratis con el plan FREE."
+    />
+
+    <script>
+      // Tema antes del primer paint (sin destello) + marca de JS para animaciones progresivas.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        try {
+          var key = 'tintinpos-landing-theme';
+          var stored = localStorage.getItem(key);
+          var dark =
+            stored === 'dark' ||
+            ((stored === null || stored === undefined) &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#121419' : '#f4f0e8');
+        } catch (error) {
+          /* sin localStorage: se queda en el tema claro por defecto */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: system-ui, sans-serif">
+        TinTínPOS necesita JavaScript para mostrar la vista previa interactiva. Podés
+        ingresar directamente en
+        <a href="https://tintinpos.vercel.app">tintinpos.vercel.app</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+import { m } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { HERO, LOGIN_URL } from '@/content/site';
+import { EASE_OUT, HERO_CONTAINER, HERO_ITEM } from '@/lib/motion';
+
+export function Hero() {
+  const { shot } = HERO;
+
+  return (
+    <section
+      id="inicio"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden pb-16 pt-24 sm:pt-28 lg:pb-24 lg:pt-36"
+    >
+      {/* Fondo técnico + halo ambiental: capas estáticas, sin blur ni video. */}
+      <div aria-hidden="true" className="hero-halo pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
+
+      <Container>
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 xl:gap-14">
+          <m.div
+            variants={HERO_CONTAINER}
+            initial="hidden"
+            animate="show"
+            className="max-w-[36rem]"
+          >
+            <m.p
+              variants={HERO_ITEM}
+              className="flex items-center gap-2.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.14em] text-amber-text sm:text-xs"
+            >
+              <span aria-hidden="true" className="h-px w-6 shrink-0 bg-amber" />
+              {HERO.kicker}
+            </m.p>
+
+            <m.h1
+              id="hero-title"
+              variants={HERO_ITEM}
+              className="mt-5 font-display text-[clamp(2.05rem,4.4vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+            >
+              {HERO.titleBefore}
+              <span className="relative inline-block after:absolute after:inset-x-0 after:-bottom-[0.05em] after:h-[0.09em] after:rounded-full after:bg-amber/80 after:content-['']">
+                {HERO.titleHighlight}
+              </span>
+            </m.h1>
+
+            <m.p
+              variants={HERO_ITEM}
+              className="mt-5 max-w-[54ch] text-[17px] leading-[1.6] text-muted sm:text-lg"
+            >
+              {HERO.lead}
+            </m.p>
+
+            <m.div variants={HERO_ITEM} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a
+                href={LOGIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--amber btn--md"
+              >
+                Probar gratis
+                <ArrowUpRight className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={2.2} />
+                <span className="sr-only"> (abre en una pestaña nueva)</span>
+              </a>
+              <a
+                href="#vista-previa"
+                className="group inline-flex min-h-12 items-center gap-1.5 rounded-full px-1 text-[15px] font-semibold text-ink underline decoration-line-strong decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-amber-text"
+              >
+                Ver la vista previa
+                <ArrowDown
+                  className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                  strokeWidth={2.2}
+                />
+              </a>
+            </m.div>
+
+            <m.ul
+              variants={HERO_ITEM}
+              className="mt-7 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:flex-wrap sm:gap-x-6"
+            >
+              {HERO.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-center gap-2">
+                  <Check
+                    className="h-4 w-4 shrink-0 text-amber-text"
+                    aria-hidden="true"
+                    strokeWidth={2.6}
+                  />
+                  {bullet}
+                </li>
+              ))}
+            </m.ul>
+          </m.div>
+
+          {/* Ventana limpia con la captura real del punto de venta (LCP: eager + alta prioridad). */}
+          <m.figure
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: EASE_OUT, delay: 0.1 }}
+            className="relative min-w-0"
+          >
+            <div className="rounded-[22px] border border-line bg-card p-2 shadow-[var(--shadow-window)] sm:p-2.5">
+              <div className="flex items-center gap-2 px-2 pb-2 pt-1">
+                <span aria-hidden="true" className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-line-strong" />
+                  <span className="h-2 w-2 rounded-full bg-line-strong" />
+                  <span className="h-2 w-2 rounded-full bg-line-strong" />
+                </span>
+                <span className="ml-1.5 truncate text-xs font-medium text-faint">
+                  tintinpos.vercel.app · Punto de venta
+                </span>
+                <span className="ml-auto hidden items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 text-[11px] font-semibold text-muted sm:inline-flex">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber" />
+                  Captura real
+                </span>
+              </div>
+              <img
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                alt={shot.alt}
+                fetchPriority="high"
+                decoding="async"
+                draggable={false}
+                className="block h-auto w-full rounded-2xl border border-line bg-[#0a0e1b]"
+                style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+              />
+            </div>
+            <figcaption className="mt-3 px-2 text-sm leading-relaxed text-faint">
+              {shot.caption}
+            </figcaption>
+          </m.figure>
+        </div>
+      </Container>
+    </section>
+  );
+}

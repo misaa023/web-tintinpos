@@ -1,0 +1,537 @@
+@import 'tailwindcss';
+
+/* Modo oscuro por clase en <html> (lo aplica useTheme + script inline de index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* -------------------------------------------------------------------------- */
+/*  Tokens semánticos — tema claro marfil (default)                           */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --bg-surface: #f4f0e8;
+  --bg-surface-2: #eae3d6;
+  --bg-card: #fbf9f4;
+  --bg-inset: #f0ebe1;
+  --bg-header: rgba(250, 247, 241, 0.97);
+  --bg-footer: #1b1916;
+  --bg-band: #1b1916;
+
+  --text-primary: #1b1916;
+  --text-secondary: #524d46;
+  --text-tertiary: #6a645b;
+  --text-on-dark: #f5f1e8;
+  --text-on-dark-muted: #bdb6a8;
+
+  --accent-amber: #f59e0b;
+  --accent-amber-hover: #e08e06;
+  --accent-amber-text: #a14d06;
+  --accent-amber-ink: #241704;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+
+  --border-subtle: #d9d1c3;
+  --border-strong: #b9ae9b;
+  --border-on-dark: rgba(245, 241, 232, 0.14);
+
+  --focus: #1b1916;
+  --grid-line: rgba(27, 25, 22, 0.055);
+  --halo: rgba(245, 158, 11, 0.16);
+  --spot: rgba(245, 158, 11, 0.13);
+  --shadow-window: 0 28px 60px -34px rgba(27, 25, 22, 0.38);
+  --shadow-menu: 0 18px 40px -22px rgba(27, 25, 22, 0.35);
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Tema oscuro pizarra / grafito */
+.dark {
+  color-scheme: dark;
+
+  --bg-surface: #121419;
+  --bg-surface-2: #161920;
+  --bg-card: #1a1e26;
+  --bg-inset: #20242e;
+  --bg-header: rgba(24, 27, 34, 0.97);
+  --bg-footer: #0c0e12;
+  --bg-band: #0d0f14;
+
+  --text-primary: #f2eee5;
+  --text-secondary: #b9b4a9;
+  --text-tertiary: #97928a;
+  --text-on-dark: #f5f1e8;
+  --text-on-dark-muted: #aaa598;
+
+  --accent-amber: #f59e0b;
+  --accent-amber-hover: #fbbf24;
+  --accent-amber-text: #fbbf24;
+  --accent-amber-ink: #1f1403;
+  --accent-amber-soft: rgba(245, 158, 11, 0.14);
+
+  --border-subtle: #2a2f3a;
+  --border-strong: #3f4656;
+  --border-on-dark: rgba(245, 241, 232, 0.12);
+
+  --focus: #fbbf24;
+  --grid-line: rgba(242, 238, 229, 0.05);
+  --halo: rgba(245, 158, 11, 0.11);
+  --spot: rgba(245, 158, 11, 0.16);
+  --shadow-window: 0 30px 70px -36px rgba(0, 0, 0, 0.8);
+  --shadow-menu: 0 20px 44px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Mapeo a utilidades Tailwind v4 (bg-surface, text-ink, border-line, ...)   */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Trebuchet MS', 'Segoe UI', sans-serif;
+
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-2);
+  --color-card: var(--bg-card);
+  --color-inset: var(--bg-inset);
+  --color-header: var(--bg-header);
+  --color-footer: var(--bg-footer);
+  --color-band: var(--bg-band);
+
+  --color-ink: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-faint: var(--text-tertiary);
+  --color-on-dark: var(--text-on-dark);
+  --color-on-dark-muted: var(--text-on-dark-muted);
+  --color-footer-muted: var(--text-on-dark-muted);
+
+  --color-amber: var(--accent-amber);
+  --color-amber-hover: var(--accent-amber-hover);
+  --color-amber-text: var(--accent-amber-text);
+  --color-amber-ink: var(--accent-amber-ink);
+  --color-amber-soft: var(--accent-amber-soft);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-dark: var(--border-on-dark);
+  --color-focus: var(--focus);
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 200ms var(--ease-out),
+      color 200ms var(--ease-out);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: 'Space Grotesk Variable', 'Space Grotesk', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  img,
+  svg {
+    flex-shrink: 0;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--accent-amber);
+    color: var(--accent-amber-ink);
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 96px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Componentes propios                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer components {
+  /* --- Logo de marca: colores adaptativos + capa de campana aislada --- */
+  .brand-logo {
+    --logo-ink: var(--text-primary);
+    --logo-pos: #d97706;
+  }
+
+  .dark .brand-logo {
+    --logo-pos: #f59e0b;
+  }
+
+  .brand-logo--on-dark,
+  .dark .brand-logo--on-dark {
+    --logo-ink: #f5f1e8;
+    --logo-pos: #f59e0b;
+  }
+
+  .brand-logo__svg > svg {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+  }
+
+  /* Pivote en el anclaje superior de la campana (knob: 28, 22.6 en el viewBox). */
+  .ttl-bell {
+    transform-box: view-box;
+    transform-origin: 28px 22.6px;
+  }
+
+  /* Tintineo suave: se dispara una sola vez al montar y en hover/focus. Nunca en loop. */
+  .brand-logo.is-ringing .ttl-bell {
+    animation: ttl-bell-ring 600ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 10px;
+    left: 16px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--text-primary);
+    color: var(--bg-surface);
+    font-size: 14px;
+    font-weight: 600;
+    transform: translateY(-160%);
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+
+  /* --- Header cápsula --- */
+  .site-header__capsule {
+    transition:
+      transform 220ms var(--ease-out),
+      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out);
+    transform: translateY(0) scale(1);
+    transform-origin: top center;
+  }
+
+  .site-header[data-scrolled='true'] .site-header__capsule {
+    transform: translateY(2px) scale(0.968);
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color 160ms var(--ease-out);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    bottom: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-amber-text);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current='location'] {
+    color: var(--text-primary);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  /* --- Botones --- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn--md {
+    min-height: 48px;
+    padding: 0 26px;
+    font-size: 16px;
+  }
+
+  .btn--sm {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+
+  .btn--amber {
+    background: var(--accent-amber);
+    color: var(--accent-amber-ink);
+  }
+
+  .btn--amber:hover {
+    background: var(--accent-amber-hover);
+  }
+
+  .btn--ink {
+    background: var(--text-primary);
+    color: var(--bg-surface);
+  }
+
+  .btn--ink:hover {
+    background: var(--accent-amber-text);
+    color: #fffaf0;
+  }
+
+  .dark .btn--ink:hover {
+    color: var(--accent-amber-ink);
+  }
+
+  /* Botón secundario de alto contraste (Empezar gratis / Probar Pro). */
+  .btn--outline {
+    background: var(--bg-card);
+    border-color: var(--border-strong);
+    border-width: 1.5px;
+    color: var(--text-primary);
+  }
+
+  .btn--outline:hover {
+    background: var(--bg-surface-2);
+    border-color: var(--text-primary);
+  }
+
+  /* Variante sobre fondo oscuro (franja de pasos / footer). */
+  .btn--on-dark {
+    background: transparent;
+    border-color: rgba(245, 241, 232, 0.34);
+    border-width: 1.5px;
+    color: #f5f1e8;
+  }
+
+  .btn--on-dark:hover {
+    background: rgba(245, 241, 232, 0.1);
+    border-color: #f5f1e8;
+  }
+
+  /* --- Tarjetas con spotlight radial (sin blur: solo opacity del degradado) --- */
+  .spot-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--bg-card);
+  }
+
+  .spot-card__glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      var(--spot),
+      transparent 72%
+    );
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  .spot-card:hover .spot-card__glow,
+  .spot-card:focus-within .spot-card__glow {
+    opacity: 1;
+  }
+
+  .spot-card__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --- Fondos técnicos del hero (estáticos, sin filtros) --- */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 32%, transparent 78%);
+    mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 32%, transparent 78%);
+  }
+
+  .hero-halo {
+    background: radial-gradient(
+      46% 52% at 80% 18%,
+      var(--halo) 0%,
+      transparent 72%
+    );
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Diálogo legal nativo --- */
+  .legal-dialog {
+    width: min(92vw, 580px);
+    max-height: min(84dvh, 720px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-window);
+    overflow: hidden;
+  }
+
+  .legal-dialog::backdrop {
+    background: rgba(12, 11, 9, 0.62);
+  }
+
+  .legal-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Animaciones                                                               */
+/* -------------------------------------------------------------------------- */
+
+@keyframes ttl-bell-ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Revelado progresivo al hacer scroll: solo opacity + transform, una vez por bloque. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 240ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeto total a prefers-reduced-motion (incluida la campana). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ttl-bell {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}
