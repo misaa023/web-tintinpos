@@ -1,5 +1,6 @@
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
+import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
 import { HERO, LOGIN_URL } from '@/content/site';
 import { EASE_OUT, HERO_CONTAINER, HERO_ITEM } from '@/lib/motion';
@@ -13,9 +14,25 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden pb-16 pt-24 sm:pt-28 lg:pb-24 lg:pt-36"
     >
-      {/* Fondo técnico + halo ambiental: capas estáticas, sin blur ni video. */}
+      {/* Fondo cinematográfico liviano: aura en transform/opacity + grilla + grano SVG. */}
+      <GrainFilter id="ttl-hero-noise" />
+      <div aria-hidden="true" className="aura-stage -z-10">
+        <span
+          className="aura-orb aura-orb--amber right-[-10%] top-[-22%] h-[clamp(24rem,52vw,46rem)] w-[clamp(24rem,52vw,46rem)]"
+          style={{ animationDelay: '-3s' }}
+        />
+        <span
+          className="aura-orb aura-orb--ember bottom-[-36%] left-[-18%] h-[clamp(22rem,48vw,42rem)] w-[clamp(22rem,48vw,42rem)]"
+          style={{ animationDelay: '-9s' }}
+        />
+        <span
+          className="aura-orb aura-orb--indigo left-[20%] top-[-14%] h-[clamp(18rem,36vw,30rem)] w-[clamp(18rem,36vw,30rem)]"
+          style={{ animationDelay: '-14s' }}
+        />
+      </div>
       <div aria-hidden="true" className="hero-halo pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="hero-grain pointer-events-none absolute inset-0 -z-10" />
 
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 xl:gap-14">
@@ -39,7 +56,7 @@ export function Hero() {
               className="mt-5 font-display text-[clamp(2.05rem,4.4vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
             >
               {HERO.titleBefore}
-              <span className="relative inline-block after:absolute after:inset-x-0 after:-bottom-[0.05em] after:h-[0.09em] after:rounded-full after:bg-amber/80 after:content-['']">
+              <span className="shiny-text relative inline-block after:absolute after:inset-x-0 after:-bottom-[0.05em] after:h-[0.09em] after:rounded-full after:bg-gradient-to-r after:from-amber after:via-amber-hover after:to-amber/25 after:content-['']">
                 {HERO.titleHighlight}
               </span>
             </m.h1>
@@ -94,9 +111,9 @@ export function Hero() {
 
           {/* Ventana limpia con la captura real del punto de venta (LCP: eager + alta prioridad). */}
           <m.figure
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.32, ease: EASE_OUT, delay: 0.1 }}
+            transition={{ duration: 0.75, ease: EASE_OUT, delay: 0.12 }}
             className="relative min-w-0"
           >
             <div className="rounded-[22px] border border-line bg-card p-2 shadow-[var(--shadow-window)] sm:p-2.5">

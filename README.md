@@ -1,7 +1,8 @@
 # TinTínPOS — Landing comercial
 
 Landing independiente de **TinTínPOS**, punto de venta y gestión en la nube para kioscos,
-almacenes y bodegas. Hecha con React 19, TypeScript, Vite 8, Tailwind CSS v4 y Framer Motion.
+almacenes y bodegas. Hecha con React 19, TypeScript, Vite 8, Tailwind CSS v4 y Motion
+(`motion/react`).
 
 ## Comandos
 
@@ -27,7 +28,7 @@ Casi todo lo que se ve en pantalla vive en **`src/content/site.ts`**:
 - `PLANS`: precios mensuales en ARS (FREE `0`, BASIC `14.900`, PRO `29.900`), límites por
   plan, features, CTAs y notas. El descuento anual (`ANNUAL_DISCOUNT = 0.2`) se calcula en
   `src/lib/format.ts`; el total facturado y el ahorro se muestran en la tarjeta.
-- `HERO`, `PREVIEW_TABS`, `STEPS`, `LEGAL`: textos, capturas y documentos legales.
+- `HERO`, `PREVIEW_TABS`, `STEPS`, `FINAL_CTA`, `LEGAL`: textos, capturas y documentos legales.
 
 > Los planes pagos se activan con **pago manual coordinado por WhatsApp** y los usuarios de la
 > app los crea la administración: por eso «Probar gratis» / «Empezar gratis» llevan al login y
@@ -47,9 +48,9 @@ src/
   components/
     BrandLogo.tsx          # logo inline + campana aislada
     ThemeToggle.tsx, LegalDialog.tsx
-    layout/Header.tsx, Footer.tsx
-    sections/Hero.tsx, Features.tsx, Preview.tsx, Steps.tsx, Pricing.tsx
-    ui/Container.tsx, Reveal.tsx
+    layout/Header.tsx, Footer.tsx, VerticalGuides.tsx
+    sections/Hero.tsx, Features.tsx, Preview.tsx, Steps.tsx, Pricing.tsx, FinalCta.tsx
+    ui/Container.tsx, Reveal.tsx, GrainFilter.tsx
   content/site.ts          # todo el copy y los datos comerciales
   hooks/useTheme.ts, useReveal.ts
   lib/cx.ts, format.ts, motion.ts
@@ -75,24 +76,37 @@ src/
 
 - Tokens semánticos en `src/styles/index.css`: `--bg-surface`, `--bg-card`,
   `--text-primary`, `--accent-amber`, `--border-subtle`, etc. Claro marfil (`#f4f0e8`) por
-  defecto; oscuro pizarra (`#121419`).
+  defecto; oscuro pizarra (`#15171c`).
 - Un script inline en `index.html` aplica `.dark` antes del primer paint (sin destello) según
   `localStorage['tintinpos-landing-theme']` o, si no hay preferencia guardada,
   `prefers-color-scheme`. `useTheme` mantiene clase, `color-scheme`, `theme-color` y escucha
   cambios del sistema mientras el usuario no elija manualmente.
 
-### Movimiento y rendimiento
+### Movimiento y acabado cinematográfico
 
-- Framer Motion con `LazyMotion` + `domMax` + `m.*` y `MotionConfig reducedMotion="user"`:
-  solo se usa para el `layoutId` de las píldoras (pestañas y facturación), la entrada del hero,
-  el menú móvil y el cambio de precio.
+- Motion (`motion/react`) con `LazyMotion` + `domMax` + `m.*` y `MotionConfig
+  reducedMotion="user"`: entrada del hero, píldoras con `layoutId`, menú móvil, cambio de
+  precio y coreografía de entrada/hover de pasos, planes y CTA final. La curva estándar es
+  `cubic-bezier(0.22, 1, 0.36, 1)` (también `--default-transition-timing-function` de
+  Tailwind para que todos los hovers la compartan).
+- Dos líneas guía verticales fijas en desktop (`VerticalGuides`), de 1 px y color adaptativo
+  (`--guide-line`), en los bordes del contenedor de 1200 px.
+- Fondo liviano con GPU: orbes de aura en gradientes que solo animan `transform` y `opacity`
+  (sin video, WebGL ni pedidos externos), grilla técnica y grano SVG con filtros de IDs únicos
+  (`#ttl-hero-noise` y `#ttl-pricing-noise`).
+- Utilidad `.liquid-glass`: relleno translúcido, `backdrop-filter` moderado (`blur(12px)
+  saturate(1.4)`) y borde degradado con `mask-composite: exclude`; se aplica a las tarjetas de
+  beneficios, pasos y al bloque CTA final.
+- Titular *shiny*: barrido ámbar (`#f59e0b` / `#fbbf24`) de 6 s sobre la frase destacada del
+  H1, con tonos profundos de la marca (sin cian).
+- Precios: watermark tipográfico `TINTÍNPOS` detrás de la grilla, planes FREE / BASIC
+  (destacado al medio) / PRO y selector Mensual / Anual (-20%).
 - El resto es CSS: reveals de scroll con `IntersectionObserver` (opacity + translateY, una
-  sola vez) y hovers de 150–250 ms. No hay `backdrop-filter`, blur ni video; el fondo técnico
-  del hero son gradientes estáticos con máscara.
+  sola vez) y hovers con la misma curva. `prefers-reduced-motion: reduce`: se desactivan
+  animaciones/transiciones, la campana no tintinea, el shiny queda en color de texto legible,
+  los orbes quedan quietos y los reveals se muestran de inmediato.
 - Todas las capturas declaran `width`/`height` y `aspect-ratio`. La del hero es eager con
   `fetchPriority="high"`; las demás usan `loading="lazy"`.
-- `prefers-reduced-motion: reduce`: se desactivan animaciones/transiciones, la campana no
-  tintinea y los reveals se muestran de inmediato.
 
 ### Accesibilidad
 
@@ -108,23 +122,29 @@ src/
 
 ## Verificación realizada
 
-Con `npm run build` + `npm run preview` y Playwright (Chromium) sobre `dist/`:
+`npm run build` + `npm run preview` y Playwright (Chromium) sobre `dist/`:
 
-- Desktop 1440×900 y móvil 390×844 (2x), en tema claro y oscuro; sin errores de consola, de
-  página ni pedidos fallidos.
-- Logo: caja 163×40 en header (h-9 → h-10 en lg), wordmark dentro del `viewBox` (termina en
-  x≈207 de 220), fuente Space Grotesk aplicada.
-- Campana: `ttl-bell-ring`, 0.6 s, 1 iteración, origen `28px 22.6px`; activa al montar, se
-  limpia sola y se re-dispara en hover; con `reducedMotion: 'reduce'` no se activa.
-- Tema: toggle → `.dark` + `localStorage`; persiste tras recargar; `colorScheme: 'dark'` sin
-  preferencia guardada respeta al sistema.
-- Pestañas: clic y teclado (ArrowRight mueve selección y foco; `aria-labelledby` del panel
-  actualizado). Precios: mensual `$ 0 / $ 14.900 / $ 29.900`; anual `$ 0 / $ 11.920 / $ 23.920`.
-- Header compacta al scrollear (`data-scrolled="true"`, `scale(0.968)`), menú móvil abre/cierra
-  con Escape, diálogo legal abre y cierra con Escape.
-- Sin overflow horizontal en 320, 390, 768, 1024, 1280 y 1920 px.
-- Auditoría DOM: todas las imágenes con alt, dimensiones y carga correcta; sin IDs duplicados;
-  sin controles sin nombre accesible.
+- Desktop 1440×900 y móvil 390×844, en tema claro y oscuro; sin errores de consola, de
+  página, pedidos fallidos ni pedidos a hosts externos.
+- Sin overflow horizontal en 320, 390, 768, 1024, 1280, 1440 y 1920 px (ambos temas).
+- Líneas guía: 2 elementos `fixed` de 1 px, visibles desde `md` (en 1440 px caen en x=120 y
+  x=1320) y ocultas en móvil.
+- Filtros de grano: `#ttl-hero-noise` y `#ttl-pricing-noise` presentes una sola vez; sin IDs
+  duplicados en el DOM; sin `<video>` ni `<iframe>`.
+- `.liquid-glass` en las 4 tarjetas de beneficios, los 3 pasos y el bloque CTA final:
+  `backdrop-filter: blur(12px) saturate(1.4)` y borde con `mask-composite: exclude`.
+- Shiny: animación `ttl-shiny-sweep`, 6 s, gradiente con `#f59e0b` / `#fbbf24`; con
+  `reducedMotion: 'reduce'` queda `animation: none` y color de texto legible.
+- Campana: `ttl-bell-ring`, 0.6 s, 1 iteración, origen `28px 22.6px`; se dispara una vez al
+  montar y se limpia sola; con `reducedMotion: 'reduce'` no se activa.
+- Precios: mensual `$ 0 / $ 14.900 / $ 29.900`; anual `$ 0 / $ 11.920 / $ 23.920`, con
+  ahorro anual en la tarjeta; BASIC destacado al medio; hover con elevación y glow.
+- Tema: toggle → `.dark`, `localStorage['tintinpos-landing-theme']` y `theme-color`
+  (`#15171c` / `#f4f0e8`); persiste tras recargar.
+- Enlaces: «Ingresar» → `https://tintinpos.vercel.app`; «Probar gratis» / «Empezar gratis» →
+  `/login`; «Probar Basic» y «Probar Pro» → `wa.me` con el mensaje del plan.
+- Auditoría DOM: todas las imágenes con alt, dimensiones y carga correcta; watermark
+  `TINTÍNPOS` con `aria-hidden` detrás de la grilla; reveals visibles tras recorrer la página.
 
 ## Notas para publicar
 

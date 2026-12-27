@@ -226,6 +226,28 @@ export const PLANS: readonly Plan[] = [
 ] as const;
 
 /* -------------------------------------------------------------------------- */
+/*  CTA final                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export const FINAL_CTA = {
+  kicker: 'Empezá por el mostrador',
+  titleBefore: 'Abrí tu caja en TinTínPOS y ',
+  titleHighlight: 'cerrá el día con números claros.',
+  text: 'El plan FREE es gratis y no vence: probá el punto de venta, cargá tu catálogo y mirá cómo cierra el turno. Si tu comercio necesita más usuarios o productos, pasás a BASIC o PRO con pago manual por WhatsApp.',
+  bullets: [
+    'Plan FREE sin vencimiento',
+    'Sin instalación: funciona en el navegador',
+    'Tus datos, separados por comercio',
+  ],
+  primary: { label: 'Empezar gratis', href: LOGIN_URL },
+  secondary: {
+    label: 'Consultar por WhatsApp',
+    href: whatsappLink('Hola, quiero información para empezar con TinTínPOS.'),
+  },
+  login: { label: 'Ya tengo cuenta: ingresar', href: APP_URL },
+} as const;
+
+/* -------------------------------------------------------------------------- */
 /*  Legal                                                                     */
 /* -------------------------------------------------------------------------- */
 

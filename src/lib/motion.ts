@@ -1,5 +1,7 @@
-/** Curva estándar de salida del proyecto (150–250 ms para microinteracciones). */
-export const EASE_OUT: [number, number, number, number] = [0.2, 0, 0, 1];
+import type { Variants } from 'motion/react';
+
+/** Curva cinematográfica del proyecto: cubic-bezier(0.22, 1, 0.36, 1). */
+export const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** Resorte corto para el indicador que se desliza entre pestañas/opciones. */
 export const PILL_SPRING = {
@@ -9,19 +11,40 @@ export const PILL_SPRING = {
   mass: 0.7,
 } as const;
 
-/** Entrada del hero: contenedor con escalonado corto (máx. 60 ms entre ítems). */
-export const HERO_CONTAINER = {
+/** Dispara las entradas una sola vez, cuando el bloque ya asoma en viewport. */
+export const VIEWPORT_ONCE = { once: true, amount: 0.18 } as const;
+
+/** Contenedor con escalonado corto para grillas de tarjetas (pasos, planes). */
+export const STAGGER_CONTAINER: Variants = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.06, delayChildren: 0.04 },
+    transition: { staggerChildren: 0.09, delayChildren: 0.06 },
   },
-} as const;
+};
 
-export const HERO_ITEM = {
-  hidden: { opacity: 0, y: 14 },
+/** Ítem que sube y aparece con la curva del proyecto. */
+export const RISE_ITEM: Variants = {
+  hidden: { opacity: 0, y: 26 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.24, ease: EASE_OUT },
+    transition: { duration: 0.72, ease: EASE_OUT },
   },
-} as const;
+};
+
+/** Entrada del hero: contenedor con escalonado corto. */
+export const HERO_CONTAINER: Variants = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.07, delayChildren: 0.05 },
+  },
+};
+
+export const HERO_ITEM: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.68, ease: EASE_OUT },
+  },
+};
