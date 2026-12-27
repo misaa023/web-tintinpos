@@ -187,7 +187,7 @@ export const PLANS: readonly Plan[] = [
     code: 'BASIC',
     name: 'Básico',
     tagline: 'Para comercios que ya venden todos los días.',
-    monthly: 14900,
+    monthly: 29999,
     featured: true,
     badge: 'Recomendado',
     limits: ['Hasta 5 usuarios', 'Hasta 500 productos'],
@@ -208,7 +208,7 @@ export const PLANS: readonly Plan[] = [
     code: 'PRO',
     name: 'Profesional',
     tagline: 'Para surtido amplio y equipos de trabajo.',
-    monthly: 29900,
+    monthly: 49999,
     limits: ['Hasta 20 usuarios', 'Hasta 5.000 productos'],
     features: [
       'Todo lo de BASIC',
