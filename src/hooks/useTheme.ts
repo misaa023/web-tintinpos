@@ -11,7 +11,7 @@ function applyTheme(theme: Theme) {
   root.style.colorScheme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#121419' : '#f4f0e8');
+    ?.setAttribute('content', theme === 'dark' ? '#15171c' : '#f4f0e8');
 }
 
 function readStoredTheme(): Theme | null {

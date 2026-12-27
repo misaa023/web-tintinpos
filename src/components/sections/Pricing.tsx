@@ -1,6 +1,7 @@
 import { useCallback, useState, type PointerEvent, type ReactNode } from 'react';
-import { m } from 'framer-motion';
+import { m } from 'motion/react';
 import { Check, Info } from 'lucide-react';
+import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import {
@@ -12,7 +13,13 @@ import {
 } from '@/content/site';
 import { cx } from '@/lib/cx';
 import { formatARS, getPlanPrice } from '@/lib/format';
-import { EASE_OUT, PILL_SPRING } from '@/lib/motion';
+import {
+  EASE_OUT,
+  PILL_SPRING,
+  RISE_ITEM,
+  STAGGER_CONTAINER,
+  VIEWPORT_ONCE,
+} from '@/lib/motion';
 
 function PlanLine({ children, strong = false }: { children: ReactNode; strong?: boolean }) {
   return (
@@ -51,13 +58,15 @@ function PlanCard({
         : 'Facturado mes a mes.';
 
   return (
-    <article
+    <m.article
       aria-labelledby={headingId}
       onPointerMove={onSpot}
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.38, ease: EASE_OUT }}
       className={cx(
         'spot-card flex h-full flex-col',
         plan.featured &&
-          'border-t-4 border-t-amber p-7 shadow-[var(--shadow-window)] sm:p-9 lg:-translate-y-2 lg:scale-105 lg:p-10',
+          'border-t-4 border-t-amber p-7 shadow-[var(--shadow-window)] sm:p-9 lg:p-10',
         !plan.featured && 'p-6 sm:p-8',
       )}
     >
@@ -84,9 +93,9 @@ function PlanCard({
         <div className="mt-6 flex items-end gap-2">
           <m.span
             key={`${plan.code}-${billing}`}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.18, ease: EASE_OUT }}
+            transition={{ duration: 0.32, ease: EASE_OUT }}
             className="tnum inline-block font-display text-[2.5rem] font-semibold leading-none tracking-[-0.03em] text-ink sm:text-[2.75rem]"
           >
             {formatARS(price.perMonth)}
@@ -94,7 +103,6 @@ function PlanCard({
           <span className="pb-1 text-sm font-medium text-muted">/mes</span>
         </div>
         <p className="mt-2 min-h-[2.6rem] text-[13px] leading-snug text-faint">{caption}</p>
-
 
         <a
           href={plan.cta.href}
@@ -124,7 +132,7 @@ function PlanCard({
           <span>{plan.note}</span>
         </p>
       </div>
-    </article>
+    </m.article>
   );
 }
 
@@ -144,9 +152,32 @@ export function Pricing() {
     <section
       id="planes"
       aria-labelledby="planes-title"
-      className="py-20 md:py-24 lg:py-28"
+      className="relative isolate overflow-x-clip py-20 md:py-24 lg:py-28"
     >
-      <Container>
+      <GrainFilter id="ttl-pricing-noise" />
+
+      {/* Fondo de planes: aura lenta, watermark tipográfico y grano SVG. */}
+      <div aria-hidden="true" className="aura-stage -z-10">
+        <span
+          className="aura-orb aura-orb--amber right-[-16%] top-[4%] h-[clamp(20rem,40vw,34rem)] w-[clamp(20rem,40vw,34rem)]"
+          style={{ animationDelay: '-5s' }}
+        />
+        <span
+          className="aura-orb aura-orb--gold bottom-[2%] left-[-12%] h-[clamp(18rem,34vw,28rem)] w-[clamp(18rem,34vw,28rem)]"
+          style={{ animationDelay: '-11s' }}
+        />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden"
+      >
+        <span className="pricing-watermark block translate-y-[8%] text-[clamp(5.5rem,26vw,24rem)]">
+          TINTÍNPOS
+        </span>
+      </div>
+      <div aria-hidden="true" className="pricing-grain pointer-events-none absolute inset-0 -z-10" />
+
+      <Container className="relative">
         <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div className="max-w-[36rem]">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-text">
@@ -211,13 +242,23 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <Reveal delay={80} className="mt-10 lg:mt-12">
-          <div className="grid items-stretch gap-6 pt-2 lg:grid-cols-3 lg:gap-6 xl:gap-8">
-            {PLANS.map((plan) => (
-              <PlanCard key={plan.code} plan={plan} billing={billing} onSpot={handleSpot} />
-            ))}
-          </div>
-        </Reveal>
+        <m.div
+          variants={STAGGER_CONTAINER}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_ONCE}
+          className="mt-10 grid items-stretch gap-6 pt-2 lg:mt-12 lg:grid-cols-3 lg:gap-6 xl:gap-8"
+        >
+          {PLANS.map((plan) => (
+            <m.div
+              key={plan.code}
+              variants={RISE_ITEM}
+              className={cx('h-full', plan.featured && 'lg:-translate-y-2 lg:scale-105')}
+            >
+              <PlanCard plan={plan} billing={billing} onSpot={handleSpot} />
+            </m.div>
+          ))}
+        </m.div>
 
         <p className="mx-auto mt-10 max-w-[74ch] text-center text-sm leading-relaxed text-muted lg:mt-12">
           Precios en pesos argentinos (ARS). El plan FREE es gratuito y no vence. Los planes

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'motion/react';
 import logoSvg from '@/assets/tintinpos-logo.svg?raw';
 import { cx } from '@/lib/cx';
 

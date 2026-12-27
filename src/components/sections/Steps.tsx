@@ -1,14 +1,16 @@
+import { m } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
 import { STEPS, whatsappLink } from '@/content/site';
+import { RISE_ITEM, STAGGER_CONTAINER, VIEWPORT_ONCE } from '@/lib/motion';
 
 export function Steps() {
   return (
     <section
       id="pasos"
       aria-labelledby="pasos-title"
-      className="border-y border-line-dark bg-band py-16 text-on-dark md:py-20"
+      className="relative isolate border-y border-line-dark bg-band py-16 text-on-dark md:py-20"
     >
       <Container>
         <Reveal className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
@@ -29,27 +31,32 @@ export function Steps() {
           </p>
         </Reveal>
 
-        <Reveal delay={60}>
-          <ol className="mt-10 grid gap-0 md:grid-cols-3">
-            {STEPS.map((step) => (
-              <li
-                key={step.number}
-                className="border-t border-line-dark pt-7 first:border-t-0 first:pt-0 md:border-l md:border-t-0 md:px-7 md:pt-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
-              >
-                <p className="flex items-center gap-3 font-display text-sm font-semibold tracking-[0.1em] text-amber">
-                  PASO {step.number}
-                  <span aria-hidden="true" className="h-px w-8 bg-amber/50" />
-                </p>
-                <h3 className="mt-3 text-xl font-semibold text-on-dark sm:text-[1.35rem]">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 max-w-[38ch] text-[15px] leading-relaxed text-on-dark-muted">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+        <m.ol
+          variants={STAGGER_CONTAINER}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_ONCE}
+          className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5"
+        >
+          {STEPS.map((step) => (
+            <m.li
+              key={step.number}
+              variants={RISE_ITEM}
+              className="liquid-glass liquid-glass--dark liquid-glass--interactive flex h-full flex-col rounded-[22px] p-6 sm:p-7"
+            >
+              <p className="flex items-center gap-3 font-display text-sm font-semibold tracking-[0.1em] text-amber">
+                PASO {step.number}
+                <span aria-hidden="true" className="h-px w-8 bg-amber/50" />
+              </p>
+              <h3 className="mt-3 text-xl font-semibold text-on-dark sm:text-[1.35rem]">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 max-w-[38ch] text-[15px] leading-relaxed text-on-dark-muted">
+                {step.text}
+              </p>
+            </m.li>
+          ))}
+        </m.ol>
 
         <Reveal delay={100}>
           <div className="mt-10 flex flex-col gap-5 border-t border-line-dark pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-12">

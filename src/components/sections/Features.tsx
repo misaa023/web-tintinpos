@@ -112,7 +112,7 @@ export function Features() {
           <Reveal className="lg:col-span-5" delay={40}>
             <article
               aria-labelledby="mostrador-cierres-title"
-              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+              className="liquid-glass liquid-glass--interactive flex h-full flex-col rounded-[20px] p-6 sm:p-7 lg:p-8"
             >
               <FeatureHeader
                 id="mostrador-cierres-title"
@@ -169,7 +169,7 @@ export function Features() {
           <Reveal className="lg:col-span-7" delay={80}>
             <article
               aria-labelledby="mostrador-promos-title"
-              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+              className="liquid-glass liquid-glass--interactive flex h-full flex-col rounded-[20px] p-6 sm:p-7 lg:p-8"
             >
               <FeatureHeader
                 id="mostrador-promos-title"
@@ -206,7 +206,7 @@ export function Features() {
           <Reveal className="lg:col-span-7" delay={40}>
             <article
               aria-labelledby="mostrador-import-title"
-              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+              className="liquid-glass liquid-glass--interactive flex h-full flex-col rounded-[20px] p-6 sm:p-7 lg:p-8"
             >
               <FeatureHeader
                 id="mostrador-import-title"
@@ -267,7 +267,7 @@ export function Features() {
           <Reveal className="lg:col-span-5" delay={80}>
             <article
               aria-labelledby="mostrador-aislamiento-title"
-              className="flex h-full flex-col rounded-[20px] border border-line bg-card p-6 sm:p-7 lg:p-8"
+              className="liquid-glass liquid-glass--interactive flex h-full flex-col rounded-[20px] p-6 sm:p-7 lg:p-8"
             >
               <FeatureHeader
                 id="mostrador-aislamiento-title"

@@ -1,7 +1,9 @@
-import { domMax, LazyMotion, MotionConfig } from 'framer-motion';
+import { domMax, LazyMotion, MotionConfig } from 'motion/react';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { VerticalGuides } from '@/components/layout/VerticalGuides';
 import { Features } from '@/components/sections/Features';
+import { FinalCta } from '@/components/sections/FinalCta';
 import { Hero } from '@/components/sections/Hero';
 import { Preview } from '@/components/sections/Preview';
 import { Pricing } from '@/components/sections/Pricing';
@@ -13,11 +15,13 @@ export default function App() {
 
   return (
     <LazyMotion features={domMax} strict>
-      {/* reducedMotion="user": Framer desactiva transforms y layout animations si el SO lo pide. */}
+      {/* reducedMotion="user": Motion desactiva transforms y layout animations si el SO lo pide. */}
       <MotionConfig reducedMotion="user">
         <a href="#contenido" className="skip-link">
           Saltar al contenido
         </a>
+
+        <VerticalGuides />
 
         <Header theme={theme} onToggleTheme={toggleTheme} />
 
@@ -27,6 +31,7 @@ export default function App() {
           <Preview />
           <Steps />
           <Pricing />
+          <FinalCta />
         </main>
 
         <Footer />
