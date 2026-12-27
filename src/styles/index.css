@@ -35,6 +35,8 @@
   --border-on-dark: rgba(245, 241, 232, 0.14);
 
   --focus: #1b1916;
+  --danger-text: #b42318;
+  --danger-border: #d92d20;
   --grid-line: rgba(27, 25, 22, 0.055);
   --guide-line: rgba(27, 25, 22, 0.14);
   --halo: rgba(245, 158, 11, 0.16);
@@ -80,6 +82,8 @@
   --border-on-dark: rgba(245, 241, 232, 0.12);
 
   --focus: #fbbf24;
+  --danger-text: #fca5a5;
+  --danger-border: #f87171;
   --grid-line: rgba(242, 238, 229, 0.05);
   --guide-line: rgba(245, 241, 232, 0.11);
   --halo: rgba(245, 158, 11, 0.11);
@@ -127,6 +131,7 @@
   --color-line-dark: var(--border-on-dark);
   --color-guide: var(--guide-line);
   --color-focus: var(--focus);
+  --color-danger: var(--danger-text);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -720,6 +725,142 @@
     display: flex;
     flex-direction: column;
   }
+
+  /* --- Modal de alta asistida (<dialog> nativo + liquid-glass moderado) --- */
+  .lead-dialog {
+    width: min(calc(100vw - 1.5rem), 680px);
+    max-width: calc(100vw - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: transparent;
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  .lead-dialog::backdrop {
+    background: rgba(10, 9, 7, 0.74);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+
+  .dark .lead-dialog::backdrop {
+    background: rgba(3, 4, 7, 0.84);
+  }
+
+  .lead-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lead-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  /* Panel del modal más sólido para no perder definición sobre el fondo oscuro. */
+  .lead-dialog__panel.liquid-glass {
+    --glass-fill-a: rgba(251, 249, 244, 0.97);
+    --glass-fill-b: rgba(244, 240, 232, 0.93);
+    --glass-sheen: rgba(255, 255, 255, 0.58);
+    --glass-edge-a: rgba(255, 255, 255, 0.96);
+    --glass-edge-b: rgba(245, 158, 11, 0.74);
+    --glass-edge-c: rgba(27, 25, 22, 0.24);
+    --glass-edge-d: rgba(185, 174, 155, 0.78);
+    --glass-shadow: 0 34px 84px -34px rgba(12, 11, 9, 0.68);
+    --glass-inset: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+    box-shadow:
+      var(--glass-shadow),
+      0 0 0 1px rgba(27, 25, 22, 0.18),
+      inset 0 1px 0 var(--glass-inset);
+  }
+
+  .dark .lead-dialog__panel.liquid-glass {
+    --glass-fill-a: rgba(32, 36, 46, 0.97);
+    --glass-fill-b: rgba(21, 23, 28, 0.94);
+    --glass-sheen: rgba(255, 255, 255, 0.07);
+    --glass-edge-a: rgba(245, 241, 232, 0.34);
+    --glass-edge-b: rgba(245, 158, 11, 0.68);
+    --glass-edge-c: rgba(245, 241, 232, 0.14);
+    --glass-edge-d: rgba(245, 158, 11, 0.38);
+    --glass-shadow: 0 36px 88px -36px rgba(0, 0, 0, 0.86);
+    --glass-inset: rgba(245, 241, 232, 0.12);
+    box-shadow:
+      var(--glass-shadow),
+      0 0 0 1px rgba(245, 241, 232, 0.18),
+      inset 0 1px 0 var(--glass-inset);
+  }
+
+  .lead-dialog__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+
+  .lead-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    transition:
+      border-color 160ms var(--ease-out),
+      background-color 160ms var(--ease-out);
+  }
+
+  .lead-field::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+
+  .lead-field:hover {
+    border-color: var(--text-tertiary);
+  }
+
+  .lead-field:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
+  }
+
+  .lead-field[aria-invalid='true'] {
+    border-color: var(--danger-border);
+  }
+
+  .lead-field--select {
+    padding-right: 40px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  @media (min-width: 640px) {
+    .lead-field {
+      padding: 0 16px;
+    }
+
+    .lead-field--select {
+      padding-right: 42px;
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -795,6 +936,37 @@
   62%,
   100% {
     background-position: 0% 0;
+  }
+}
+
+/* Entrada breve del modal de alta asistida (solo si no hay reduced-motion). */
+@keyframes ttl-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ttl-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lead-dialog[open] {
+    animation: ttl-dialog-in 220ms var(--ease-out) both;
+  }
+
+  .lead-dialog[open]::backdrop {
+    animation: ttl-backdrop-in 200ms var(--ease-out) both;
   }
 }
 

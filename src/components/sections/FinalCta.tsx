@@ -1,10 +1,13 @@
 import { m } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { useLeadRequest } from '@/components/LeadRequestProvider';
 import { FINAL_CTA } from '@/content/site';
 import { EASE_OUT, VIEWPORT_ONCE } from '@/lib/motion';
 
 export function FinalCta() {
+  const { openLeadRequest } = useLeadRequest();
+
   return (
     <section
       id="empezar"
@@ -65,20 +68,20 @@ export function FinalCta() {
             </div>
 
             <div className="flex flex-col gap-3 lg:pl-2">
-              <a
-                href={FINAL_CTA.primary.href}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={(event) =>
+                  openLeadRequest('FREE', { returnFocus: event.currentTarget })
+                }
                 className="btn btn--amber btn--md group w-full"
               >
                 {FINAL_CTA.primary.label}
-                <ArrowUpRight
-                  className="h-[18px] w-[18px] transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                <ArrowRight
+                  className="h-[18px] w-[18px] transition-transform duration-300 ease-[var(--ease-out)] group-hover:translate-x-0.5"
                   aria-hidden="true"
                   strokeWidth={2.2}
                 />
-                <span className="sr-only"> (abre en una pestaña nueva)</span>
-              </a>
+              </button>
               <a
                 href={FINAL_CTA.secondary.href}
                 target="_blank"

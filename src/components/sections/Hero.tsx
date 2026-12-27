@@ -1,12 +1,14 @@
 import { m } from 'motion/react';
-import { ArrowDown, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check } from 'lucide-react';
 import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
-import { HERO, LOGIN_URL } from '@/content/site';
+import { useLeadRequest } from '@/components/LeadRequestProvider';
+import { HERO } from '@/content/site';
 import { EASE_OUT, HERO_CONTAINER, HERO_ITEM } from '@/lib/motion';
 
 export function Hero() {
   const { shot } = HERO;
+  const { openLeadRequest } = useLeadRequest();
 
   return (
     <section
@@ -69,16 +71,16 @@ export function Hero() {
             </m.p>
 
             <m.div variants={HERO_ITEM} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a
-                href={LOGIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={(event) =>
+                  openLeadRequest('FREE', { returnFocus: event.currentTarget })
+                }
                 className="btn btn--amber btn--md"
               >
                 Probar gratis
-                <ArrowUpRight className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={2.2} />
-                <span className="sr-only"> (abre en una pestaña nueva)</span>
-              </a>
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" strokeWidth={2.2} />
+              </button>
               <a
                 href="#vista-previa"
                 className="group inline-flex min-h-12 items-center gap-1.5 rounded-full px-1 text-[15px] font-semibold text-ink underline decoration-line-strong decoration-2 underline-offset-[6px] transition-colors duration-150 hover:decoration-amber-text"

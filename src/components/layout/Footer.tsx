@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Mail, MessageCircle } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { LegalDialog } from '@/components/LegalDialog';
+import { useLeadRequest } from '@/components/LeadRequestProvider';
 import { Container } from '@/components/ui/Container';
 import {
   APP_URL,
   CONTACT,
-  LOGIN_URL,
   type LegalKey,
   whatsappLink,
 } from '@/content/site';
@@ -21,7 +21,6 @@ const PRODUCT_LINKS: readonly FooterLink[] = [
 ];
 
 const BUSINESS_LINKS: readonly FooterLink[] = [
-  { label: 'Probar gratis', href: LOGIN_URL, external: true },
   { label: 'Mi plan', href: `${APP_URL}/mi-plan`, external: true },
   { label: 'Cerrar caja', href: `${APP_URL}/cierres`, external: true },
   { label: 'Importar catálogo', href: `${APP_URL}/productos`, external: true },
@@ -32,6 +31,7 @@ const footerLinkClass =
 
 export function Footer() {
   const [legal, setLegal] = useState<LegalKey | null>(null);
+  const { openLeadRequest } = useLeadRequest();
   const whatsappHref = whatsappLink('Hola, quiero información sobre TinTínPOS.');
 
   return (
@@ -88,6 +88,17 @@ export function Footer() {
               Comercio
             </h2>
             <ul className="mt-3 flex flex-col items-start sm:mt-4">
+              <li>
+                <button
+                  type="button"
+                  onClick={(event) =>
+                    openLeadRequest('FREE', { returnFocus: event.currentTarget })
+                  }
+                  className={`${footerLinkClass} text-left`}
+                >
+                  Probar gratis
+                </button>
+              </li>
               {BUSINESS_LINKS.map((link) => (
                 <li key={link.label}>
                   <a

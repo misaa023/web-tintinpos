@@ -1,4 +1,5 @@
 import { domMax, LazyMotion, MotionConfig } from 'motion/react';
+import { LeadRequestProvider } from '@/components/LeadRequestProvider';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { VerticalGuides } from '@/components/layout/VerticalGuides';
@@ -17,24 +18,26 @@ export default function App() {
     <LazyMotion features={domMax} strict>
       {/* reducedMotion="user": Motion desactiva transforms y layout animations si el SO lo pide. */}
       <MotionConfig reducedMotion="user">
-        <a href="#contenido" className="skip-link">
-          Saltar al contenido
-        </a>
+        <LeadRequestProvider>
+          <a href="#contenido" className="skip-link">
+            Saltar al contenido
+          </a>
 
-        <VerticalGuides />
+          <VerticalGuides />
 
-        <Header theme={theme} onToggleTheme={toggleTheme} />
+          <Header theme={theme} onToggleTheme={toggleTheme} />
 
-        <main id="contenido">
-          <Hero />
-          <Features />
-          <Preview />
-          <Steps />
-          <Pricing />
-          <FinalCta />
-        </main>
+          <main id="contenido">
+            <Hero />
+            <Features />
+            <Preview />
+            <Steps />
+            <Pricing />
+            <FinalCta />
+          </main>
 
-        <Footer />
+          <Footer />
+        </LeadRequestProvider>
       </MotionConfig>
     </LazyMotion>
   );

@@ -4,6 +4,7 @@ import { Check, Info } from 'lucide-react';
 import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
+import { useLeadRequest } from '@/components/LeadRequestProvider';
 import {
   BILLING_OPTIONS,
   PLANS,
@@ -50,6 +51,7 @@ function PlanCard({
 }) {
   const price = getPlanPrice(plan, billing);
   const headingId = `plan-${plan.code.toLowerCase()}`;
+  const { openLeadRequest } = useLeadRequest();
   const caption =
     plan.monthly === 0
       ? 'Gratis para siempre, sin vencimiento.'
@@ -104,15 +106,13 @@ function PlanCard({
         </div>
         <p className="mt-2 min-h-[2.6rem] text-[13px] leading-snug text-faint">{caption}</p>
 
-        <a
-          href={plan.cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={(event) => openLeadRequest(plan.code, { returnFocus: event.currentTarget })}
           className={cx('btn btn--md mt-2 w-full', plan.featured ? 'btn--amber' : 'btn--outline')}
         >
           {plan.cta.label}
-          <span className="sr-only"> (abre en una pestaña nueva)</span>
-        </a>
+        </button>
 
         <ul className="mt-7 space-y-3 border-t border-line pt-6">
           {plan.limits.map((limit) => (

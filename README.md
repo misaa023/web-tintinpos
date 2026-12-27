@@ -28,12 +28,16 @@ Casi todo lo que se ve en pantalla vive en **`src/content/site.ts`**:
 - `PLANS`: precios mensuales en ARS (FREE `0`, BASIC `14.900`, PRO `29.900`), límites por
   plan, features, CTAs y notas. El descuento anual (`ANNUAL_DISCOUNT = 0.2`) se calcula en
   `src/lib/format.ts`; el total facturado y el ahorro se muestran en la tarjeta.
-- `HERO`, `PREVIEW_TABS`, `STEPS`, `FINAL_CTA`, `LEGAL`: textos, capturas y documentos legales.
+- `HERO`, `PREVIEW_TABS`, `STEPS`, `FINAL_CTA`, `LEAD_FORM`, `LEGAL`: textos, capturas,
+  documentos legales y copy del modal de alta asistida.
+- `VITE_LEAD_WEBHOOK_URL` (opcional, entorno de Vite): si se define, `submitLeadRequest`
+  hace `POST` del resumen al webhook de Make; si está vacío, el modal funciona sin backend
+  y comparte el resumen por WhatsApp o portapapeles.
 
 > Los planes pagos se activan con **pago manual coordinado por WhatsApp** y los usuarios de la
-> app los crea la administración: por eso «Probar gratis» / «Empezar gratis» llevan al login y
-> «Probar Basic» / «Probar Pro» abren WhatsApp con el mensaje del plan ya escrito. La landing
-> no promete registro autoservicio.
+> app los crea la administración: por eso «Probar gratis» / «Empezar gratis» abren el modal de
+> **alta asistida** y los botones de cada plan (FREE, BASIC, PRO) abren el mismo modal con ese
+> plan preseleccionado. La landing no promete registro autoservicio.
 
 ## Estructura
 
@@ -48,12 +52,14 @@ src/
   components/
     BrandLogo.tsx          # logo inline + campana aislada
     ThemeToggle.tsx, LegalDialog.tsx
+    LeadRequestProvider.tsx # estado global + devolución de foco del modal
+    LeadRequestDialog.tsx  # modal de alta asistida (<dialog> nativo)
     layout/Header.tsx, Footer.tsx, VerticalGuides.tsx
     sections/Hero.tsx, Features.tsx, Preview.tsx, Steps.tsx, Pricing.tsx, FinalCta.tsx
     ui/Container.tsx, Reveal.tsx, GrainFilter.tsx
   content/site.ts          # todo el copy y los datos comerciales
   hooks/useTheme.ts, useReveal.ts
-  lib/cx.ts, format.ts, motion.ts
+  lib/cx.ts, format.ts, motion.ts, lead.ts  # lead.ts: resumen y submitLeadRequest
   styles/index.css         # tokens, componentes y animaciones
 ```
 
@@ -108,6 +114,23 @@ src/
 - Todas las capturas declaran `width`/`height` y `aspect-ratio`. La del hero es eager con
   `fetchPriority="high"`; las demás usan `loading="lazy"`.
 
+### Alta asistida (modal)
+
+- Un único `<dialog>` nativo montado en `LeadRequestProvider`; todos los CTA «Probar gratis» /
+  «Empezar gratis» lo abren con plan FREE y cada tarjeta de plan preselecciona el suyo.
+- `showModal()` aporta foco atrapado y cierre con Escape; click en el backdrop y botón de
+  cierre también cierran, devolviendo el foco al disparador (en el menú móvil, al botón que
+  abre el menú). El panel usa `.liquid-glass` moderado y entrada breve desactivada con
+  `prefers-reduced-motion`.
+- Campos: nombre y apellido, nombre del local, rubro opcional (Kiosco, Almacén, Autoservicio,
+  Otro), email o teléfono, plan de interés y confirmación de que el alta la activa el equipo.
+- Al enviar, `submitLeadRequest` (`src/lib/lead.ts`) devuelve el control sin backend y se
+  muestra el resumen estructurado con «Copiar resumen» (feedback visual + `aria-live`) y
+  «Enviar por WhatsApp» (`whatsappLink` de `site.ts` con `encodeURIComponent`). Para conectar
+  Make alcanza con definir `VITE_LEAD_WEBHOOK_URL`; la UI no cambia.
+- Enlace discreto «¿Ya tenés usuario? Ingresar» → `LOGIN_URL`; el «Ingresar» del header sigue
+  apuntando a `APP_URL`.
+
 ### Accesibilidad
 
 - Skip link, un solo `<h1>`, secciones con `aria-labelledby`, landmarks (`header`, `nav`,
@@ -117,6 +140,9 @@ src/
 - Menú móvil con `aria-expanded`/`aria-controls`, cierre con Escape devolviendo el foco.
 - Selector de facturación con `aria-pressed`; diálogos legales con `<dialog>` nativo (Escape y
   foco atrapado).
+- Modal de alta asistida con `<dialog>` nativo, validación con `aria-invalid` /
+  `aria-describedby`, foco inicial en el primer campo, foco al resumen tras enviar y
+  devolución de foco al cerrar.
 - Áreas táctiles de 44 px en header, menú, CTAs, pestañas, footer y enlaces legales.
 - `:focus-visible` visible en ambos temas.
 
@@ -141,8 +167,14 @@ src/
   ahorro anual en la tarjeta; BASIC destacado al medio; hover con elevación y glow.
 - Tema: toggle → `.dark`, `localStorage['tintinpos-landing-theme']` y `theme-color`
   (`#15171c` / `#f4f0e8`); persiste tras recargar.
-- Enlaces: «Ingresar» → `https://tintinpos.vercel.app`; «Probar gratis» / «Empezar gratis» →
-  `/login`; «Probar Basic» y «Probar Pro» → `wa.me` con el mensaje del plan.
+- Enlaces: «Ingresar» → `https://tintinpos.vercel.app`; «¿Ya tenés usuario? Ingresar» (modal)
+  → `https://tintinpos.vercel.app/login`; «Probar gratis» / «Empezar gratis» abren el modal
+  de alta asistida; «Probar Basic» / «Probar Pro» abren el modal con BASIC / PRO
+  preseleccionados.
+- Modal de alta asistida (1440×900 y 390×844, tema claro y oscuro): sin overflow horizontal
+  ni del panel; validación, resumen estructurado, «Copiar resumen» con feedback y
+  portapapeles, «Enviar por WhatsApp» con `text` codificado, Escape/backdrop cierran y
+  devuelven foco, y `prefers-reduced-motion` desactiva la animación de entrada.
 - Auditoría DOM: todas las imágenes con alt, dimensiones y carga correcta; watermark
   `TINTÍNPOS` con `aria-hidden` detrás de la grilla; reveals visibles tras recorrer la página.
 
@@ -154,3 +186,7 @@ src/
 - Las capturas son de un comercio de demostración; si se actualizan, reemplazar los archivos
   en `public/shots/` manteniendo los nombres (y ajustar dimensiones en `site.ts` si cambian).
 - `npm run dev` usa el puerto 5174 y `npm run preview` el 4174.
+- Para activar el envío automático del alta asistida a Make, definir
+  `VITE_LEAD_WEBHOOK_URL=https://hook.us1.make.com/...` al compilar (o en `.env.local`).
+  Sin esa variable el modal no hace pedidos de red: el resumen se copia o se envía por
+  WhatsApp.

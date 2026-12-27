@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import { ChevronRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
+import { useLeadRequest } from '@/components/LeadRequestProvider';
 import { ThemeToggle } from '@/components/ThemeToggle';
-import { APP_URL, LOGIN_URL, NAV_LINKS } from '@/content/site';
+import { APP_URL, NAV_LINKS } from '@/content/site';
 import type { Theme } from '@/hooks/useTheme';
 import { cx } from '@/lib/cx';
 import { EASE_OUT } from '@/lib/motion';
@@ -21,6 +22,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { openLeadRequest } = useLeadRequest();
 
   // Compactación sutil de la cápsula: solo cambia una clase cuando se cruza el umbral.
   useEffect(() => {
@@ -127,15 +129,15 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
               <span className="sr-only"> (abre en una pestaña nueva)</span>
             </a>
 
-            <a
-              href={LOGIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={(event) =>
+                openLeadRequest('FREE', { returnFocus: event.currentTarget })
+              }
               className="btn btn--amber btn--sm hidden sm:inline-flex"
             >
               Probar gratis
-              <span className="sr-only"> (abre en una pestaña nueva)</span>
-            </a>
+            </button>
 
             <button
               ref={menuButtonRef}
@@ -192,16 +194,17 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
                   Ingresar
                   <span className="sr-only"> (abre en una pestaña nueva)</span>
                 </a>
-                <a
-                  href={LOGIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={closeMenu}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const returnFocus = menuButtonRef.current;
+                    closeMenu();
+                    openLeadRequest('FREE', { returnFocus });
+                  }}
                   className="btn btn--amber w-full"
                 >
                   Probar gratis
-                  <span className="sr-only"> (abre en una pestaña nueva)</span>
-                </a>
+                </button>
               </div>
             </m.div>
           )}

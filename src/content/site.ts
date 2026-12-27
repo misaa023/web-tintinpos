@@ -153,8 +153,10 @@ export type Billing = (typeof BILLING_OPTIONS)[number]['id'];
 
 export const ANNUAL_DISCOUNT = 0.2;
 
+export type PlanCode = 'FREE' | 'BASIC' | 'PRO';
+
 export type Plan = {
-  code: 'FREE' | 'BASIC' | 'PRO';
+  code: PlanCode;
   name: string;
   tagline: string;
   monthly: number;
@@ -162,7 +164,7 @@ export type Plan = {
   badge?: string;
   limits: readonly string[];
   features: readonly string[];
-  cta: { label: string; href: string };
+  cta: { label: string };
   note: string;
 };
 
@@ -180,7 +182,7 @@ export const PLANS: readonly Plan[] = [
       'Promociones con alerta de margen',
       'Panel de ventas y stock bajo',
     ],
-    cta: { label: 'Empezar gratis', href: LOGIN_URL },
+    cta: { label: 'Empezar gratis' },
     note: 'Gratis para siempre, sin vencimiento.',
   },
   {
@@ -198,10 +200,7 @@ export const PLANS: readonly Plan[] = [
       'Exportación JSON para Make',
       'Panel de ventas, ticket promedio y stock bajo',
     ],
-    cta: {
-      label: 'Probar Basic',
-      href: whatsappLink('Hola, quiero probar el plan BASIC de TinTínPOS.'),
-    },
+    cta: { label: 'Probar Basic' },
     note: 'Pago manual coordinado por WhatsApp.',
   },
   {
@@ -217,10 +216,7 @@ export const PLANS: readonly Plan[] = [
       'Historial de ventas con anulaciones',
       'Importación masiva de catálogo',
     ],
-    cta: {
-      label: 'Probar Pro',
-      href: whatsappLink('Hola, quiero probar el plan PRO de TinTínPOS.'),
-    },
+    cta: { label: 'Probar Pro' },
     note: 'Pago manual coordinado por WhatsApp.',
   },
 ] as const;
@@ -239,12 +235,67 @@ export const FINAL_CTA = {
     'Sin instalación: funciona en el navegador',
     'Tus datos, separados por comercio',
   ],
-  primary: { label: 'Empezar gratis', href: LOGIN_URL },
+  primary: { label: 'Empezar gratis' },
   secondary: {
     label: 'Consultar por WhatsApp',
     href: whatsappLink('Hola, quiero información para empezar con TinTínPOS.'),
   },
   login: { label: 'Ya tengo cuenta: ingresar', href: APP_URL },
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/*  Alta asistida (modal de solicitud)                                        */
+/* -------------------------------------------------------------------------- */
+
+export const LEAD_FORM = {
+  kicker: 'Alta asistida',
+  title: 'Coordinemos el alta de tu comercio',
+  description:
+    'Contanos los datos de tu comercio. El equipo de TinTínPOS crea tu usuario, activa el plan y te comparte las credenciales.',
+  summaryTitle: 'Revisá tu solicitud',
+  summaryDescription:
+    'Copiá el resumen o enviálo por WhatsApp para que el equipo de TinTínPOS coordine el alta.',
+  summaryHeading: 'Resumen de la solicitud',
+  rubroOptions: ['Kiosco', 'Almacén', 'Autoservicio', 'Otro'],
+  fields: {
+    fullName: {
+      label: 'Nombre y apellido',
+      placeholder: 'Ej.: Misael Pérez',
+      error: 'Ingresá tu nombre y apellido.',
+    },
+    businessName: {
+      label: 'Nombre del local',
+      placeholder: 'Ej.: Kiosco La Esquina',
+      error: 'Ingresá el nombre de tu local.',
+    },
+    rubro: {
+      label: 'Rubro / tipo de comercio (opcional)',
+      placeholder: 'Elegí una opción',
+    },
+    contact: {
+      label: 'Email o teléfono de contacto',
+      placeholder: 'nombre@correo.com o 11 5555-0199',
+      error: 'Ingresá un email o teléfono de contacto.',
+    },
+    plan: {
+      label: 'Plan de interés',
+    },
+  },
+  handoffConsent:
+    'Entiendo que el alta inicial y las credenciales las activa el equipo de TinTínPOS.',
+  consentError: 'Marcá la confirmación para continuar.',
+  submitLabel: 'Generar resumen',
+  submittingLabel: 'Generando resumen…',
+  copyLabel: 'Copiar resumen',
+  copiedLabel: '¡Resumen copiado!',
+  copyErrorLabel: 'No se pudo copiar',
+  whatsappLabel: 'Enviar por WhatsApp',
+  editLabel: 'Editar datos',
+  loginPrompt: '¿Ya tenés usuario?',
+  loginCta: 'Ingresar',
+  deliveredNotice: 'Solicitud registrada. También podés enviarla por WhatsApp o copiarla.',
+  submitFallbackError:
+    'No pudimos registrar la solicitud automáticamente. Igual podés enviarla por WhatsApp o copiarla.',
 } as const;
 
 /* -------------------------------------------------------------------------- */
