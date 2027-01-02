@@ -49,7 +49,7 @@ export function Preview() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-base leading-relaxed text-muted lg:pb-1 lg:text-right">
-            Cuatro pantallas reales de TinTínPOS, con datos de un comercio de demostración.
+            Cinco pantallas reales de TinTínPOS, con datos de un comercio de ejemplo.
             Cambiá de pestaña para recorrer el mostrador completo.
           </p>
         </Reveal>
@@ -105,7 +105,7 @@ export function Preview() {
             className="rounded-[24px]"
           >
             <div className="rounded-[24px] border border-line bg-card p-2 shadow-[var(--shadow-window)] sm:p-2.5">
-              {/* Escenario oscuro: las 4 capturas se apilan y solo cambian opacity + translateY. */}
+              {/* Escenario oscuro: las 5 capturas se apilan y solo cambian opacity + translateY. */}
               <div className="relative aspect-[1447/851] w-full overflow-hidden rounded-[18px] bg-[#0a0e1b]">
                 {PREVIEW_TABS.map((tab, index) => {
                   const isActive = index === activeIndex;

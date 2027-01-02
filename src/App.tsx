@@ -8,6 +8,7 @@ import { FinalCta } from '@/components/sections/FinalCta';
 import { Hero } from '@/components/sections/Hero';
 import { Preview } from '@/components/sections/Preview';
 import { Pricing } from '@/components/sections/Pricing';
+import { QrAlias } from '@/components/sections/QrAlias';
 import { Steps } from '@/components/sections/Steps';
 import { useTheme } from '@/hooks/useTheme';
 
@@ -30,6 +31,7 @@ export default function App() {
           <main id="contenido">
             <Hero />
             <Features />
+            <QrAlias />
             <Preview />
             <Steps />
             <Pricing />

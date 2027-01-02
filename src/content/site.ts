@@ -21,6 +21,7 @@ export function whatsappLink(message: string): string {
 
 export const NAV_LINKS = [
   { label: 'Mostrador', href: '#mostrador' },
+  { label: 'Cobros', href: '#cobros' },
   { label: 'Vista previa', href: '#vista-previa' },
   { label: 'Planes', href: '#planes' },
 ] as const;
@@ -34,14 +35,16 @@ export const HERO = {
   titleBefore: 'Cobrá, controlá el stock y cerrá el turno ',
   titleHighlight: 'sin planillas sueltas.',
   lead:
-    'TinTínPOS es el punto de venta y la gestión en la nube para kioscos, almacenes y bodegas. Vendé desde el navegador, importá tu catálogo y sabé cómo cerró cada turno.',
-  bullets: ['Plan FREE: 2 usuarios y 50 productos', 'Sin instalación: corre en el navegador'],
+    'TinTínPOS es el punto de venta y la gestión en la nube para kioscos, almacenes y bodegas. Vendé desde el navegador, ordená tu catálogo y sabé cómo cerró cada turno.',
+  bullets: ['Plan FREE: 1 usuario (Dueño) y 50 productos', 'Sin instalación: corre en el navegador'],
   shot: {
     src: '/shots/punto-venta.png',
     width: 1447,
     height: 851,
     alt: 'Pantalla de Punto de Venta de TinTínPOS con catálogo de productos, carrito, medios de pago y cálculo de vuelto.',
-    caption: 'Punto de venta en modo DEMO: catálogo, carrito y cobro en una sola pantalla.',
+  },
+  video: {
+    src: '/video-header.mp4',
   },
 } as const;
 
@@ -59,7 +62,7 @@ export const PREVIEW_TABS = [
     bullets: [
       'Búsqueda por nombre, SKU o código de barras',
       'Precios promocionales aplicados dentro del carrito',
-      'Efectivo con cálculo de vuelto, tarjeta o Mercado Pago (DEMO)',
+      'Efectivo con cálculo de vuelto, tarjeta o Mercado Pago',
     ],
     image: '/shots/punto-venta.png',
     width: 1447,
@@ -68,19 +71,35 @@ export const PREVIEW_TABS = [
   },
   {
     id: 'stock',
-    label: 'Stock y Cierres',
-    title: 'Catálogo ordenado y caja que cierra con números claros',
+    label: 'Stock y catálogo',
+    title: 'Catálogo ordenado e importación clara',
     description:
-      'Importá o exportá productos desde Excel o CSV, controlá el stock mínimo de cada artículo y registrá el cierre de cada turno con el resumen esperado por medio de pago.',
+      'Importá o exportá productos desde Excel o CSV, controlá el stock mínimo de cada artículo y mantené el listado al día con alertas de reposición.',
     bullets: [
       'Importación Excel/CSV con vista previa y validación por fila',
       'Listado con stock bajo y alertas de reposición',
-      'Cierre de turno con conteo físico y motivo obligatorio si hay diferencias',
+      'Límite de productos según tu plan: 50, 500 o 5.000',
     ],
     image: '/shots/productos.png',
     width: 1428,
     height: 843,
     alt: 'Pantalla de Productos de TinTínPOS con importación y exportación Excel/CSV, alta de producto y listado con stock.',
+  },
+  {
+    id: 'cierres',
+    label: 'Cierres de caja',
+    title: 'Cada turno cierra con su historial y diferencias a la vista',
+    description:
+      'Al cerrar caja se comparan el efectivo y Mercado Pago esperados contra el conteo físico. El historial guarda cada cierre con sus diferencias, motivos y notas.',
+    bullets: [
+      'Cierre por turno con conteo físico y motivo si hay diferencias',
+      'Historial de cierres con filtros por fecha y por cajero',
+      'Resumen del turno listo para copiar y compartir por WhatsApp',
+    ],
+    image: '/shots/cierres.png',
+    width: 1664,
+    height: 693,
+    alt: 'Pantalla de Cierres de caja de TinTínPOS con el historial por turno, montos esperados, contados y diferencias.',
   },
   {
     id: 'promos',
@@ -119,6 +138,52 @@ export const PREVIEW_TABS = [
 export type PreviewTab = (typeof PREVIEW_TABS)[number];
 
 /* -------------------------------------------------------------------------- */
+/*  Cobros con QR y Alias                                                     */
+/* -------------------------------------------------------------------------- */
+
+export const QR_ALIAS = {
+  kicker: 'Cobros con QR y Alias',
+  title: 'QR automático y alias manual en la misma pantalla de cobro',
+  description:
+    'Al cobrar con Mercado Pago, el POS abre el mismo modal con dos pestañas: QR interoperable para acreditación automática o Alias/CVU con confirmación manual. El cajero elige sin salir de la venta.',
+  shots: [
+    {
+      id: 'qr',
+      label: 'QR (Automático)',
+      description:
+        'El cliente escanea desde Mercado Pago, Naranja X, MODO, Ualá u otra billetera compatible. La pantalla espera la acreditación y se actualiza sola cada 2-3 segundos.',
+      image: '/shots/qr-mp.png',
+      width: 674,
+      height: 1038,
+      alt: 'Modal de cobro con Mercado Pago de TinTínPOS en la pestaña QR automático, mostrando el código QR de la venta #23 y la espera de pago.',
+      fallbackLabel: 'QR de Mercado Pago',
+      icon: 'qr',
+    },
+    {
+      id: 'alias',
+      label: 'Alias / CVU (Manual)',
+      description:
+        'Si el QR no está disponible o el cliente prefiere transferir, la misma venta muestra alias, titular y monto exacto. El cajero confirma el pago recibido.',
+      image: '/shots/alias-mp.png',
+      width: 725,
+      height: 893,
+      alt: 'Modal de cobro con Mercado Pago de TinTínPOS en la pestaña Alias/CVU manual, mostrando alias, titular y monto exacto de la venta #23.',
+      fallbackLabel: 'Alias / CVU de Mercado Pago',
+      icon: 'alias',
+    },
+  ],
+  bullets: [
+    'QR automático y Alias/CVU conviven en la misma venta y modal',
+    'El cobro con QR se acredita solo; el alias se confirma manualmente',
+    'Se usa lo que el comercio tenga configurado en Mercado Pago',
+  ],
+  clarification:
+    'El total bruto se mantiene para el arqueo y se informa comisión/neto cuando aplica.',
+} as const;
+
+export type QrAliasShot = (typeof QR_ALIAS.shots)[number];
+
+/* -------------------------------------------------------------------------- */
 /*  Pasos para empezar                                                        */
 /* -------------------------------------------------------------------------- */
 
@@ -131,12 +196,12 @@ export const STEPS = [
   {
     number: '02',
     title: 'Armá tu catálogo',
-    text: 'Cargá productos uno por uno o importá tu planilla de Excel/CSV. Definí categorías, precios, stock mínimo y sumá a tu equipo.',
+    text: 'Cargá productos uno por uno o importá tu planilla de Excel/CSV si tu plan lo incluye. Definí categorías, precios, stock mínimo y sumá a tu equipo según el plan.',
   },
   {
     number: '03',
     title: 'Abrí la caja y vendé',
-    text: 'Probá ventas en modo DEMO, configurá promociones y cerrá el turno con el resumen por medio de pago listo para compartir.',
+    text: 'Operá el punto de venta en vivo, configurá promociones si tu plan las incluye y cerrá el turno con el resumen por medio de pago listo para compartir.',
   },
 ] as const;
 
@@ -164,6 +229,7 @@ export type Plan = {
   badge?: string;
   limits: readonly string[];
   features: readonly string[];
+  excluded?: readonly string[];
   cta: { label: string };
   note: string;
 };
@@ -174,14 +240,12 @@ export const PLANS: readonly Plan[] = [
     name: 'Gratuito',
     tagline: 'Para ordenar lo básico y empezar a vender.',
     monthly: 0,
-    limits: ['Hasta 2 usuarios', 'Hasta 50 productos'],
+    limits: ['1 usuario (Dueño)', 'Hasta 50 productos'],
     features: [
-      'Punto de venta con carrito y vuelto',
-      'Cierre de caja por turno',
-      'Importación Excel/CSV',
-      'Promociones con alerta de margen',
-      'Panel de ventas y stock bajo',
+      'POS con carrito y vuelto',
+      'Cierre básico del día',
     ],
+    excluded: ['Sin importación Excel/CSV ni promociones.'],
     cta: { label: 'Empezar gratis' },
     note: 'Gratis para siempre, sin vencimiento.',
   },
@@ -192,13 +256,14 @@ export const PLANS: readonly Plan[] = [
     monthly: 29999,
     featured: true,
     badge: 'Recomendado',
-    limits: ['Hasta 5 usuarios', 'Hasta 500 productos'],
+    limits: ['Hasta 5 usuarios (Dueño y Cajero)', 'Hasta 500 productos'],
     features: [
-      'Todo el punto de venta y los cierres',
-      'Importación y exportación de catálogo',
-      'Promociones por % o monto fijo',
-      'Exportación JSON para Make',
-      'Panel de ventas, ticket promedio y stock bajo',
+      'QR Mercado Pago con desglose de comisión/neto',
+      'Cierre por turno',
+      'Importación/exportación Excel/CSV',
+      'JSON para Make',
+      'Promociones (% o monto fijo + alerta de margen)',
+      'Panel, ticket promedio y stock bajo',
     ],
     cta: { label: 'Probar Basic' },
     note: 'Pago manual coordinado por WhatsApp.',
@@ -208,13 +273,10 @@ export const PLANS: readonly Plan[] = [
     name: 'Profesional',
     tagline: 'Para surtido amplio y equipos de trabajo.',
     monthly: 49999,
-    limits: ['Hasta 20 usuarios', 'Hasta 5.000 productos'],
+    limits: ['Hasta 20 usuarios (Dueño, Admin y Cajero)', 'Hasta 5.000 productos'],
     features: [
       'Todo lo de BASIC',
-      'Catálogo para surtido amplio',
-      'Equipo con roles: dueño, admin y cajero',
-      'Historial de ventas con anulaciones',
-      'Importación masiva de catálogo',
+      'Historial de ventas con anulaciones y auditoría',
     ],
     cta: { label: 'Probar Pro' },
     note: 'Pago manual coordinado por WhatsApp.',
@@ -229,7 +291,7 @@ export const FINAL_CTA = {
   kicker: 'Empezá por el mostrador',
   titleBefore: 'Abrí tu caja en TinTínPOS y ',
   titleHighlight: 'cerrá el día con números claros.',
-  text: 'El plan FREE es gratis y no vence: probá el punto de venta, cargá tu catálogo y mirá cómo cierra el turno. Si tu comercio necesita más usuarios o productos, pasás a BASIC o PRO con pago manual por WhatsApp.',
+  text: 'El plan FREE es gratis y no vence: probá el punto de venta con carrito y vuelto y el cierre básico del día. Si tu comercio necesita más usuarios, productos, QR con comisión/neto, importación o promociones, pasás a BASIC o PRO con pago manual por WhatsApp.',
   bullets: [
     'Plan FREE sin vencimiento',
     'Sin instalación: funciona en el navegador',
@@ -308,7 +370,7 @@ export const LEGAL = {
     paragraphs: [
       'TinTínPOS es un servicio de punto de venta y gestión en la nube. El plan FREE es gratuito y no tiene vencimiento; los planes BASIC y PRO se activan con un pago manual coordinado con el equipo de TinTínPOS.',
       'Cada comercio es responsable de los datos que carga (productos, precios, ventas, usuarios) y del uso que le da a la información obtenida desde el sistema. Los límites de usuarios y productos dependen del plan contratado.',
-      'Las capturas de esta página corresponden a un comercio de demostración y pueden variar respecto de la configuración de tu comercio.',
+      'Las capturas y el video de esta página son ilustrativos y pueden variar según la configuración de cada comercio.',
     ],
   },
   privacy: {

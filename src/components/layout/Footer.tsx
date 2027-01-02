@@ -15,6 +15,7 @@ type FooterLink = { label: string; href: string; external?: boolean };
 
 const PRODUCT_LINKS: readonly FooterLink[] = [
   { label: 'Mostrador', href: '#mostrador' },
+  { label: 'Cobros con QR', href: '#cobros' },
   { label: 'Vista previa', href: '#vista-previa' },
   { label: 'Planes', href: '#planes' },
   { label: 'Ingresar', href: APP_URL, external: true },
