@@ -51,6 +51,7 @@ public/
   shots/                   # 5 capturas reales (punto-venta, productos, promo, panel, cierres)
                            # + qr-mp.png y alias-mp.png para la sección de cobros
   tintinpos-logo.svg       # generado por scripts/sync-logo.mjs (no editar a mano)
+  video-header.mp4         # video del punto de venta en el hero (poster: shots/punto-venta.png)
 scripts/sync-logo.mjs      # copia src/assets/tintinpos-logo.svg → public/
 src/
   assets/tintinpos-logo.svg  # fuente única del logo (se importa con ?raw)
@@ -63,7 +64,7 @@ src/
     sections/Hero.tsx, Features.tsx, QrAlias.tsx, Preview.tsx, Steps.tsx, Pricing.tsx, FinalCta.tsx
     ui/Container.tsx, Reveal.tsx, GrainFilter.tsx
   content/site.ts          # todo el copy y los datos comerciales
-  hooks/useTheme.ts, useReveal.ts
+  hooks/useTheme.ts, useReveal.ts, usePrefersReducedMotion.ts
   lib/cx.ts, format.ts, motion.ts, lead.ts  # lead.ts: resumen y submitLeadRequest
   styles/index.css         # tokens, componentes y animaciones
 ```
@@ -103,8 +104,9 @@ src/
 - Dos líneas guía verticales fijas en desktop (`VerticalGuides`), de 1 px y color adaptativo
   (`--guide-line`), en los bordes del contenedor de 1200 px.
 - Fondo liviano con GPU: orbes de aura en gradientes que solo animan `transform` y `opacity`
-  (sin video, WebGL ni pedidos externos), grilla técnica y grano SVG con filtros de IDs únicos
-  (`#ttl-hero-noise` y `#ttl-pricing-noise`).
+  (sin WebGL ni pedidos externos), grilla técnica y grano SVG con filtros de IDs únicos
+  (`#ttl-hero-noise` y `#ttl-pricing-noise`). El único video es el del hero
+  (`public/video-header.mp4`), en loop silenciado y con `poster` de la captura actual.
 - Utilidad `.liquid-glass`: relleno translúcido, `backdrop-filter` moderado (`blur(12px)
   saturate(1.4)`) y borde degradado con `mask-composite: exclude`; se aplica a las tarjetas de
   beneficios, pasos y al bloque CTA final.
@@ -115,9 +117,13 @@ src/
 - El resto es CSS: reveals de scroll con `IntersectionObserver` (opacity + translateY, una
   sola vez) y hovers con la misma curva. `prefers-reduced-motion: reduce`: se desactivan
   animaciones/transiciones, la campana no tintinea, el shiny queda en color de texto legible,
-  los orbes quedan quietos y los reveals se muestran de inmediato.
-- Todas las capturas declaran `width`/`height` y `aspect-ratio`. La del hero es eager con
-  `fetchPriority="high"`; las demás usan `loading="lazy"`.
+  los orbes quedan quietos, los reveals se muestran de inmediato y el video del hero se
+  reemplaza por la captura estática del punto de venta.
+- El hero usa un marco de proporción fija (1447/851) para evitar CLS. El `<video>` ocupa
+  `inset-0` con `object-cover`, `autoPlay`, `muted`, `loop`, `playsInline`,
+  `preload="metadata"` y `poster="/shots/punto-venta.png"`. Con `prefers-reduced-motion:
+  reduce` se muestra directamente la captura estática (`fetchPriority="high"`); las demás
+  capturas usan `loading="lazy"`.
 
 ### Cobros con QR y Alias
 
@@ -179,7 +185,11 @@ src/
 - Líneas guía: 2 elementos `fixed` de 1 px, visibles desde `md` (en 1440 px caen en x=120 y
   x=1320) y ocultas en móvil.
 - Filtros de grano: `#ttl-hero-noise` y `#ttl-pricing-noise` presentes una sola vez; sin IDs
-  duplicados en el DOM; sin `<video>` ni `<iframe>`.
+  duplicados en el DOM; sin `<iframe>`; un único `<video>` en el hero.
+- Hero video (verificado en Chrome headless a 1440×900 y 390×844): reproducción activa con
+  `autoplay`, `muted`, `loop`, `playsInline` y `preload="metadata"`; marco 1447/851 estable,
+  `object-cover`, sin overflow horizontal ni solapamiento con header, título o CTAs; con
+  `prefers-reduced-motion: reduce` se renderiza la captura estática como poster.
 - `.liquid-glass` en las 4 tarjetas de beneficios, los 3 pasos y el bloque CTA final:
   `backdrop-filter: blur(12px) saturate(1.4)` y borde con `mask-composite: exclude`.
 - Shiny: animación `ttl-shiny-sweep`, 6 s, gradiente con `#f59e0b` / `#fbbf24`; con
@@ -212,8 +222,9 @@ src/
 - Es un sitio estático: `dist/` se puede publicar en Vercel, Netlify, Cloudflare Pages o
   cualquier hosting estático. El `og:image` usa una ruta relativa (`/shots/punto-venta.png`):
   si se agrega un dominio definitivo, conviene pasarlo a URL absoluta y sumar `canonical`.
-- Las capturas son de un comercio de demostración; si se actualizan, reemplazar los archivos
-  en `public/shots/` manteniendo los nombres (y ajustar dimensiones en `site.ts` si cambian).
+- Las capturas y el video son de un comercio de ejemplo; si se actualizan, reemplazar los archivos
+  en `public/shots/` y `public/video-header.mp4` manteniendo los nombres (y ajustar dimensiones en
+  `site.ts` si cambian).
 - `npm run dev` usa el puerto 5174 y `npm run preview` el 4174.
 - Para activar el envío automático del alta asistida a Make, definir
   `VITE_LEAD_WEBHOOK_URL=https://hook.us1.make.com/...` al compilar (o en `.env.local`).

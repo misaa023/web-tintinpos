@@ -42,7 +42,9 @@ export const HERO = {
     width: 1447,
     height: 851,
     alt: 'Pantalla de Punto de Venta de TinTínPOS con catálogo de productos, carrito, medios de pago y cálculo de vuelto.',
-    caption: 'Punto de venta en modo DEMO: catálogo, carrito y cobro en una sola pantalla.',
+  },
+  video: {
+    src: '/video-header.mp4',
   },
 } as const;
 
@@ -60,7 +62,7 @@ export const PREVIEW_TABS = [
     bullets: [
       'Búsqueda por nombre, SKU o código de barras',
       'Precios promocionales aplicados dentro del carrito',
-      'Efectivo con cálculo de vuelto, tarjeta o Mercado Pago (DEMO)',
+      'Efectivo con cálculo de vuelto, tarjeta o Mercado Pago',
     ],
     image: '/shots/punto-venta.png',
     width: 1447,
@@ -199,7 +201,7 @@ export const STEPS = [
   {
     number: '03',
     title: 'Abrí la caja y vendé',
-    text: 'Probá ventas en modo DEMO, configurá promociones si tu plan las incluye y cerrá el turno con el resumen por medio de pago listo para compartir.',
+    text: 'Operá el punto de venta en vivo, configurá promociones si tu plan las incluye y cerrá el turno con el resumen por medio de pago listo para compartir.',
   },
 ] as const;
 
@@ -368,7 +370,7 @@ export const LEGAL = {
     paragraphs: [
       'TinTínPOS es un servicio de punto de venta y gestión en la nube. El plan FREE es gratuito y no tiene vencimiento; los planes BASIC y PRO se activan con un pago manual coordinado con el equipo de TinTínPOS.',
       'Cada comercio es responsable de los datos que carga (productos, precios, ventas, usuarios) y del uso que le da a la información obtenida desde el sistema. Los límites de usuarios y productos dependen del plan contratado.',
-      'Las capturas de esta página corresponden a un comercio de demostración y pueden variar respecto de la configuración de tu comercio.',
+      'Las capturas y el video de esta página son ilustrativos y pueden variar según la configuración de cada comercio.',
     ],
   },
   privacy: {

@@ -49,7 +49,7 @@ export function Preview() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-base leading-relaxed text-muted lg:pb-1 lg:text-right">
-            Cinco pantallas reales de TinTínPOS, con datos de un comercio de demostración.
+            Cinco pantallas reales de TinTínPOS, con datos de un comercio de ejemplo.
             Cambiá de pestaña para recorrer el mostrador completo.
           </p>
         </Reveal>

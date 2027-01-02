@@ -4,11 +4,13 @@ import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
 import { useLeadRequest } from '@/components/LeadRequestProvider';
 import { HERO } from '@/content/site';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { EASE_OUT, HERO_CONTAINER, HERO_ITEM } from '@/lib/motion';
 
 export function Hero() {
-  const { shot } = HERO;
+  const { shot, video } = HERO;
   const { openLeadRequest } = useLeadRequest();
+  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <section
@@ -133,21 +135,42 @@ export function Hero() {
                   Captura real
                 </span>
               </div>
-              <img
-                src={shot.src}
-                width={shot.width}
-                height={shot.height}
-                alt={shot.alt}
-                fetchPriority="high"
-                decoding="async"
-                draggable={false}
-                className="block h-auto w-full rounded-2xl border border-line bg-[#0a0e1b]"
+              {/* Marco con proporción fija: evita CLS mientras el video carga. */}
+              <div
+                className="relative overflow-hidden rounded-2xl border border-line bg-[#0a0e1b]"
                 style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
-              />
+              >
+                {reducedMotion ? (
+                  <img
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt}
+                    fetchPriority="high"
+                    decoding="async"
+                    draggable={false}
+                    className="absolute inset-0 block h-full w-full object-cover"
+                  />
+                ) : (
+                  <video
+                    src={video.src}
+                    poster={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={shot.alt}
+                    draggable={false}
+                    className="absolute inset-0 block h-full w-full object-cover"
+                  >
+                    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} />
+                  </video>
+                )}
+              </div>
             </div>
-            <figcaption className="mt-3 px-2 text-sm leading-relaxed text-faint">
-              {shot.caption}
-            </figcaption>
           </m.figure>
         </div>
       </Container>
