@@ -181,6 +181,9 @@ export function Features() {
                 fin. Definí si la promo aplica solo en efectivo o a todos los medios de pago y
                 mirá la alerta de margen antes de guardar.
               </p>
+              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
+                Disponible desde BASIC
+              </p>
               <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 sm:gap-x-6">
                 <FeatureCheck>Solo efectivo o todos los medios de pago</FeatureCheck>
                 <FeatureCheck>Alerta de margen: OK, bajo o negativo</FeatureCheck>
@@ -219,6 +222,9 @@ export function Features() {
                     Descargá la plantilla oficial, exportá tu catálogo actual o importá
                     productos en lote desde Excel (.xlsx) o CSV. Antes de confirmar ves qué se
                     crea, qué se actualiza y qué filas tienen errores.
+                  </p>
+                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">
+                    Disponible desde BASIC
                   </p>
                   <ul className="mt-5 space-y-2.5">
                     <FeatureCheck>Vista previa con validación por fila</FeatureCheck>

@@ -1,6 +1,6 @@
 import { useCallback, useState, type PointerEvent, type ReactNode } from 'react';
 import { m } from 'motion/react';
-import { Check, Info } from 'lucide-react';
+import { Check, Info, Minus } from 'lucide-react';
 import { GrainFilter } from '@/components/ui/GrainFilter';
 import { Container } from '@/components/ui/Container';
 import { Reveal } from '@/components/ui/Reveal';
@@ -22,19 +22,35 @@ import {
   VIEWPORT_ONCE,
 } from '@/lib/motion';
 
-function PlanLine({ children, strong = false }: { children: ReactNode; strong?: boolean }) {
+function PlanLine({
+  children,
+  strong = false,
+  excluded = false,
+}: {
+  children: ReactNode;
+  strong?: boolean;
+  excluded?: boolean;
+}) {
   return (
     <li
       className={cx(
         'flex items-start gap-2.5 text-[15px] leading-snug',
-        strong ? 'font-semibold text-ink' : 'text-muted',
+        strong ? 'font-semibold text-ink' : excluded ? 'text-faint' : 'text-muted',
       )}
     >
-      <Check
-        className="mt-0.5 h-4 w-4 shrink-0 text-amber-text"
-        aria-hidden="true"
-        strokeWidth={2.6}
-      />
+      {excluded ? (
+        <Minus
+          className="mt-0.5 h-4 w-4 shrink-0 text-faint"
+          aria-hidden="true"
+          strokeWidth={2.6}
+        />
+      ) : (
+        <Check
+          className="mt-0.5 h-4 w-4 shrink-0 text-amber-text"
+          aria-hidden="true"
+          strokeWidth={2.6}
+        />
+      )}
       <span>{children}</span>
     </li>
   );
@@ -125,6 +141,11 @@ function PlanCard({
           {plan.features.map((feature) => (
             <PlanLine key={feature}>{feature}</PlanLine>
           ))}
+          {plan.excluded?.map((item) => (
+            <PlanLine key={item} excluded>
+              {item}
+            </PlanLine>
+          ))}
         </ul>
 
         <p className="mt-auto flex items-start gap-2 pt-7 text-[13px] leading-snug text-faint">
@@ -191,8 +212,8 @@ export function Pricing() {
             </h2>
           </div>
           <p className="max-w-[44ch] text-base leading-relaxed text-muted lg:pb-1 lg:text-right">
-            Todos los planes incluyen punto de venta, cierres, promociones y panel. La
-            diferencia está en cuántos usuarios y productos podés sumar.
+            Empezá gratis con POS y cierre básico. En BASIC sumás QR con comisión/neto,
+            importación, promociones y panel; en PRO, más usuarios, productos e historial.
           </p>
         </Reveal>
 

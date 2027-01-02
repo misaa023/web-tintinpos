@@ -25,11 +25,13 @@ Casi todo lo que se ve en pantalla vive en **`src/content/site.ts`**:
 - `CONTACT.whatsappDisplay`, `CONTACT.whatsappNumber` y `CONTACT.email`: **son marcadores de
   ejemplo**; reemplazarlos por los reales antes de publicar. Los links de `wa.me` y `mailto:`
   se arman solos a partir de esos valores (y del texto de `LEGAL.privacy`).
-- `PLANS`: precios mensuales en ARS (FREE `0`, BASIC `14.900`, PRO `29.900`), límites por
-  plan, features, CTAs y notas. El descuento anual (`ANNUAL_DISCOUNT = 0.2`) se calcula en
-  `src/lib/format.ts`; el total facturado y el ahorro se muestran en la tarjeta.
-- `HERO`, `PREVIEW_TABS`, `STEPS`, `FINAL_CTA`, `LEAD_FORM`, `LEGAL`: textos, capturas,
-  documentos legales y copy del modal de alta asistida.
+- `PLANS`: precios mensuales en ARS (FREE `0`, BASIC `29.999`, PRO `49.999`), límites por
+  plan (usuarios y productos), features, exclusiones del plan FREE, CTAs y notas. El
+  descuento anual (`ANNUAL_DISCOUNT = 0.2`) se calcula en `src/lib/format.ts`; el total
+  facturado y el ahorro se muestran en la tarjeta.
+- `HERO`, `PREVIEW_TABS`, `QR_ALIAS`, `STEPS`, `FINAL_CTA`, `LEAD_FORM`, `LEGAL`: textos,
+  capturas, sección de cobros con QR y alias, documentos legales y copy del modal de alta
+  asistida.
 - `VITE_LEAD_WEBHOOK_URL` (opcional, entorno de Vite): si se define, `submitLeadRequest`
   hace `POST` del resumen al webhook de Make; si está vacío, el modal funciona sin backend
   y comparte el resumen por WhatsApp o portapapeles.
@@ -44,7 +46,10 @@ Casi todo lo que se ve en pantalla vive en **`src/content/site.ts`**:
 ```
 public/
   favicon.svg              # marca en cuadrado índigo
-  shots/                   # 4 capturas reales (punto-venta, productos, promo, panel)
+  manifest.webmanifest     # manifest PWA con iconos 192 / 512 / maskable
+  icons/                   # iconos cuadrados derivados de icono-escritorio.png
+  shots/                   # 5 capturas reales (punto-venta, productos, promo, panel, cierres)
+                           # + qr-mp.png y alias-mp.png para la sección de cobros
   tintinpos-logo.svg       # generado por scripts/sync-logo.mjs (no editar a mano)
 scripts/sync-logo.mjs      # copia src/assets/tintinpos-logo.svg → public/
 src/
@@ -55,7 +60,7 @@ src/
     LeadRequestProvider.tsx # estado global + devolución de foco del modal
     LeadRequestDialog.tsx  # modal de alta asistida (<dialog> nativo)
     layout/Header.tsx, Footer.tsx, VerticalGuides.tsx
-    sections/Hero.tsx, Features.tsx, Preview.tsx, Steps.tsx, Pricing.tsx, FinalCta.tsx
+    sections/Hero.tsx, Features.tsx, QrAlias.tsx, Preview.tsx, Steps.tsx, Pricing.tsx, FinalCta.tsx
     ui/Container.tsx, Reveal.tsx, GrainFilter.tsx
   content/site.ts          # todo el copy y los datos comerciales
   hooks/useTheme.ts, useReveal.ts
@@ -114,6 +119,24 @@ src/
 - Todas las capturas declaran `width`/`height` y `aspect-ratio`. La del hero es eager con
   `fetchPriority="high"`; las demás usan `loading="lazy"`.
 
+### Cobros con QR y Alias
+
+- La sección `QrAlias` muestra las dos pestañas del mismo modal de cobro de Mercado Pago
+  (`public/shots/qr-mp.png` y `public/shots/alias-mp.png`, ambos PNG reales verificados):
+  QR automático y Alias/CVU manual para la misma venta.
+- Si una captura falla al cargar, el componente muestra un fallback limpio con ícono y
+  texto (sin logos inventados ni enlaces externos).
+- Aclaración visible: el total bruto se mantiene para el arqueo y se informa comisión/neto
+  cuando aplica.
+
+### Iconos de app y manifest
+
+- `icono-escritorio.png` (logo circular con fondo transparente) se usó como fuente para
+  generar iconos cuadrados con padding y fondo índigo de marca en `public/icons/`:
+  `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` y `apple-touch-icon.png`.
+- `index.html` enlaza `manifest.webmanifest`, `apple-touch-icon` PNG (no SVG) y el icono
+  PNG 192; `public/tintinpos-logo.svg` no se modificó.
+
 ### Alta asistida (modal)
 
 - Un único `<dialog>` nativo montado en `LeadRequestProvider`; todos los CTA «Probar gratis» /
@@ -163,8 +186,14 @@ src/
   `reducedMotion: 'reduce'` queda `animation: none` y color de texto legible.
 - Campana: `ttl-bell-ring`, 0.6 s, 1 iteración, origen `28px 22.6px`; se dispara una vez al
   montar y se limpia sola; con `reducedMotion: 'reduce'` no se activa.
-- Precios: mensual `$ 0 / $ 14.900 / $ 29.900`; anual `$ 0 / $ 11.920 / $ 23.920`, con
+- Precios: mensual `$ 0 / $ 29.999 / $ 49.999`; anual `$ 0 / $ 24.000 / $ 40.000`, con
   ahorro anual en la tarjeta; BASIC destacado al medio; hover con elevación y glow.
+  FREE: 1 usuario (Dueño), 50 productos, POS con carrito y vuelto, cierre básico del día,
+  sin importación Excel/CSV ni promociones. BASIC: 5 usuarios (Dueño y Cajero), 500
+  productos, QR Mercado Pago con comisión/neto, cierre por turno, importación/exportación
+  Excel/CSV, JSON para Make, promociones con alerta de margen, panel, ticket promedio y
+  stock bajo. PRO: 20 usuarios (Dueño, Admin y Cajero), 5.000 productos, todo BASIC más
+  historial de ventas con anulaciones y auditoría.
 - Tema: toggle → `.dark`, `localStorage['tintinpos-landing-theme']` y `theme-color`
   (`#15171c` / `#f4f0e8`); persiste tras recargar.
 - Enlaces: «Ingresar» → `https://tintinpos.vercel.app`; «¿Ya tenés usuario? Ingresar» (modal)
